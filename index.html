@@ -67,7 +67,16 @@
     footer { text-align: center; padding: 20px; }
   </style>
 </head>
-<body>
+  <link rel="manifest" href="./manifest.json">
+<body><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("FABI is ready"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
   <header>
     <h1>FABI</h1>
     <button onclick="toggleTheme()">🌙 Theme</button>
