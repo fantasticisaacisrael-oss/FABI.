@@ -1,0 +1,12 @@
+
+{
+  "name": "FANTASTIC ISAAC BOOK",
+  "short_name": "FABI",
+  "description": "Your world. Your friends. Your community.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#d4af37"
+}
