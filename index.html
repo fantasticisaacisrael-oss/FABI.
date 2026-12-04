@@ -2,147 +2,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#d4af37">
-  <title>FABI - FANTASTIC ISAAC BOOK</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      color: #222;
-    }
-    header {
-      background: #d4af37;
-      color: white;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    header h1 { margin: 0; font-size: 25px; }
-    nav {
-      display: flex;
-      justify-content: space-around;
-      background: white;
-      padding: 14px 4px;
-      box-shadow: 0 2px 5px #ddd;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    nav a {
-      color: #805f00;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    main { max-width: 700px; margin: 20px auto; padding: 12px; }
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-bottom: 15px;
-      box-shadow: 0 2px 8px #ddd;
-    }
-    button {
-      background: #d4af37;
-      color: white;
-      border: 0;
-      padding: 11px 18px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      margin: 8px 0;
-    }
-    body.dark { background: #171717; color: white; }
-    body.dark .card, body.dark nav { background: #292929; color: white; }
-    body.dark nav a { color: #f5d76e; }
-    footer { text-align: center; padding: 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d4af37">
+<link rel="manifest" href="./manifest.json">
+<title>FABI - Login</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
+header{background:#d4af37;color:white;text-align:center;padding:25px}
+header h1{margin:0;font-size:32px}
+main{max-width:420px;margin:35px auto;padding:15px}
+.card{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 12px #ddd}
+input{width:100%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:8px}
+button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:8px;background:#d4af37;color:white;font-weight:bold;cursor:pointer}
+.link{text-align:center;color:#967000;cursor:pointer;margin-top:18px}
+.hidden{display:none}
+footer{text-align:center;color:#777;padding:20px}
+</style>
 </head>
-  <link rel="manifest" href="./manifest.json">
-<body><script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("FABI is ready"))
-      .catch(error => console.error(error));
-  });
+<body>
+<header>
+<h1>FABI</h1>
+<p>FANTASTIC ISAAC BOOK</p>
+</header>
+
+<main>
+<div class="card" id="login">
+<h2>Welcome Back!</h2>
+<p>Login to your FABI account</p>
+<form onsubmit="showMessage(event,'Login interface is ready. Account authentication will be connected next.')">
+<input type="text" placeholder="Email or Phone Number" required>
+<input type="password" placeholder="Password" required>
+<button type="submit">LOGIN</button>
+</form>
+<p class="link" onclick="show('signup')">Create a new account</p>
+<p class="link" onclick="show('forgot')">Forgot Password?</p>
+</div>
+
+<div class="card hidden" id="signup">
+<h2>Create Account</h2>
+<form onsubmit="showMessage(event,'Registration interface is ready. Secure account creation will be connected next.')">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email Address" required>
+<input type="tel" placeholder="Phone Number">
+<input type="password" placeholder="Create Password" required>
+<button type="submit">SIGN UP</button>
+</form>
+<p class="link" onclick="show('login')">Already have an account? Login</p>
+</div>
+
+<div class="card hidden" id="forgot">
+<h2>Recover Account</h2>
+<p>Enter your email address to begin account recovery.</p>
+<input type="email" placeholder="Email Address" required>
+<button onclick="alert('Account recovery will be connected securely next.')">CONTINUE</button>
+<p class="link" onclick="show('login')">Back to Login</p>
+</div>
+</main>
+
+<footer>© 2026 FABI - FANTASTIC ISAAC BOOK</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+function showMessage(event,message){
+ event.preventDefault();
+ alert(message);
+}
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.register("./service-worker.js");
 }
 </script>
-  <header>
-    <h1>FABI</h1>
-    <button onclick="toggleTheme()">🌙 Theme</button>
-  </header>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#videos">Videos</a>
-    <a href="#groups">Groups</a>
-    <a href="#profile">Profile</a>
-  </nav>
-
-  <main>
-    <section class="card" id="home">
-      <h2>Welcome to FANTASTIC ISAAC BOOK</h2>
-      <p>Your world. Your friends. Your community.</p>
-      <h3>Create a Post</h3>
-      <textarea id="postText" placeholder="What's on your mind?"></textarea>
-      <button onclick="createPost()">Publish Post</button>
-    </section>
-
-    <section class="card">
-      <h2>Recent Posts</h2>
-      <div id="posts">No posts yet. Create your first post!</div>
-    </section>
-
-    <section class="card" id="videos">
-      <h2>🎬 FABI Video Center</h2>
-      <p>Short and long videos will appear here.</p>
-      <input type="file" accept="video/*">
-    </section>
-
-    <section class="card" id="groups">
-      <h2>Groups & Community</h2>
-      <p>Connect with your community on FABI.</p>
-    </section>
-
-    <section class="card" id="profile">
-      <h2>Your Profile</h2>
-      <p>Welcome to your FABI profile.</p>
-    </section>
-  </main>
-
-  <footer>© 2026 FANTASTIC ISAAC BOOK (FABI)</footer>
-
-  <script>
-    function toggleTheme() {
-      document.body.classList.toggle("dark");
-    }
-
-    function createPost() {
-      const input = document.getElementById("postText");
-      const posts = document.getElementById("posts");
-      const value = input.value.trim();
-
-      if (!value) {
-        alert("Please write something first.");
-        return;
-      }
-
-      const post = document.createElement("div");
-      post.className = "card";
-      post.textContent = value;
-      posts.prepend(post);
-      input.value = "";
-    }
-  </script>
 </body>
 </html>
+
