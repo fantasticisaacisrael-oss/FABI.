@@ -457,6 +457,8 @@ $("logoutButton").onclick = async () => {
 };
 
 // AUTHENTICATION CHECK
+let unsubscribePosts = null;
+
 onAuthStateChanged(auth, async user => {
   if (user && user.emailVerified) {
     showApp(user);
@@ -482,7 +484,6 @@ document.querySelectorAll("nav button").forEach(button => {
 });
 
 // FIRESTORE POSTS
-let unsubscribePosts = null;
 
 function loadPosts() {
   if (unsubscribePosts) unsubscribePosts();
