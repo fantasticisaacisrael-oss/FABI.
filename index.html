@@ -92,14 +92,15 @@
   import { initializeApp } from
     "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
-  import {
-    getAuth,
-    createUserWithEmailAndPassword,
-    signInWithEmailAndPassword,
-    sendPasswordResetEmail,
-    signOut,
-    onAuthStateChanged
-  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyBO0tjb_YJK5rpX_vaq9eyz5TTOtrPFbQ4",
@@ -129,31 +130,41 @@
   $("showLogin1").onclick = () => show("login");
   $("showLogin2").onclick = () => show("login");
 
-  $("signupButton").onclick = async () => {
-    try {
-      await createUserWithEmailAndPassword(
-        auth,
-        $("signupEmail").value.trim(),
-        $("signupPassword").value
-      );
-      message("Account created successfully!");
-    } catch (error) {
-      message(error.message);
-    }
-  };
+ $("signupButton").onclick = async () => {
+  try {
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      $("signupEmail").value.trim(),
+      $("signupPassword").value
+    );
 
-  $("loginButton").onclick = async () => {
-    try {
-      await signInWithEmailAndPassword(
-        auth,
-        $("loginEmail").value.trim(),
-        $("loginPassword").value
-      );
-      message("Login successful!");
-    } catch (error) {
-      message(error.message);
+    await sendEmailVerification(userCredential.user);
+
+    message("Account created! Check your email to verify your account.");
+  } catch (error) {
+    message(error.message);
+  }
+};
+
+ $("loginButton").onclick = async () => {
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth,
+      $("loginEmail").value.trim(),
+      $("loginPassword").value
+    );
+
+    if (!result.user.emailVerified) {
+      await signOut(auth);
+      message("Please verify your email before logging in.");
+      return;
     }
-  };
+
+    message("Login successful!");
+  } catch (error) {
+    message(error.message);
+  }
+};
 
   $("resetButton").onclick = async () => {
     try {
@@ -176,10 +187,14 @@
     }
   };
 
-  onAuthStateChanged(auth, user => {
-    if (user) show("home");
-    else show("login");
-  });
+onAuthStateChanged(auth, async user => {
+  if (user && user.emailVerified) {
+    show("home");
+  } else {
+    if (user) await signOut(auth);
+    show("login");
+  }
+});
 </script>
 
 </body>
