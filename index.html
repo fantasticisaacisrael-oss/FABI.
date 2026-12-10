@@ -2,69 +2,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FABI - Home</title>
-<link rel="manifest" href="./manifest.json">
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f5f5f5;color:#222}
-header{background:#d4af37;color:white;padding:20px;text-align:center}
-nav{display:flex;justify-content:space-around;flex-wrap:wrap;background:white;padding:12px;gap:10px}
-nav button{border:0;background:#fff3c4;padding:12px;border-radius:8px}
-main{max-width:850px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;margin-bottom:15px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-h2{color:#b38b00}
-section[hidden]{display:none}
-textarea{width:100%;height:90px;padding:10px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FANTASTIC ISAAC BOOK</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 25px;
+      text-align: center;
+    }
+    .container {
+      max-width: 400px;
+      margin: 35px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #0002;
+    }
+    h1 { color: #b8860b; }
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      box-sizing: border-box;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #ccc; }
+    button {
+      border: none;
+      background: #d4af37;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #b8860b; }
+    .link {
+      color: #9b7600;
+      cursor: pointer;
+      margin: 12px;
+      display: inline-block;
+    }
+    #message { overflow-wrap: anywhere; }
+    #home { display: none; }
+  </style>
 </head>
 <body>
-<header>
-<h1>FANTASTIC ISAAC BOOK</h1>
-<p>FABI - Your world. Your friends. Your community.</p>
-</header>
-<nav>
-<button onclick="show('home')">🏠 Home</button>
-<button onclick="show('friends')">👥 Friends</button>
-<button onclick="show('messages')">💬 Messages</button>
-<button onclick="show('videos')">🎬 Videos</button>
-<button onclick="show('notifications')">🔔 Notifications</button>
-<button onclick="show('settings')">⚙️ Settings</button>
-</nav>
-<main>
-<section id="home">
-<div class="card"><h2>Welcome to FABI!</h2><p>Connect with friends and share your world.</p></div>
-<div class="card">
-<h2>Create a post</h2>
-<textarea id="post" placeholder="What's on your mind?"></textarea>
-<br><br><button onclick="publish()">Publish</button>
+
+<div class="container">
+  <h1>FABI</h1>
+  <h3>FANTASTIC ISAAC BOOK</h3>
+  <p>Your world. Your friends. Your community.</p>
+
+  <section id="login">
+    <h2>Login</h2>
+    <input id="loginEmail" type="email" placeholder="Email address">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button id="loginButton">Login</button>
+    <span class="link" id="showSignup">Create Account</span>
+    <span class="link" id="showForgot">Forgot Password?</span>
+  </section>
+
+  <section id="signup" hidden>
+    <h2>Create Account</h2>
+    <input id="signupEmail" type="email" placeholder="Email address">
+    <input id="signupPassword" type="password" placeholder="Password (at least 6 characters)">
+    <button id="signupButton">Create Account</button>
+    <span class="link" id="showLogin1">Back to Login</span>
+  </section>
+
+  <section id="forgot" hidden>
+    <h2>Reset Password</h2>
+    <input id="forgotEmail" type="email" placeholder="Your email address">
+    <button id="resetButton">Send Reset Email</button>
+    <span class="link" id="showLogin2">Back to Login</span>
+  </section>
+
+  <section id="home">
+    <h2>Welcome to FABI!</h2>
+    <p>You are logged in.</p>
+    <button id="logoutButton">Logout</button>
+  </section>
+
+  <p id="message" role="status"></p>
 </div>
-<div id="posts"></div>
-</section>
-<section id="friends" hidden><div class="card"><h2>Friends</h2><p>Your friends will appear here.</p></div></section>
-<section id="messages" hidden><div class="card"><h2>Messages</h2><p>Your conversations will appear here.</p></div></section>
-<section id="videos" hidden><div class="card"><h2>Video Center</h2><p>Watch and share videos on FABI.</p></div></section>
-<section id="notifications" hidden><div class="card"><h2>Notifications</h2><p>Your notifications will appear here.</p></div></section>
-<section id="settings" hidden><div class="card"><h2>Settings</h2><p>Manage your FABI preferences here.</p></div></section>
-</main>
-<script>
-function show(id){
-document.querySelectorAll('main section').forEach(s=>s.hidden=true);
-document.getElementById(id).hidden=false;
-}
-function publish(){
-const input=document.getElementById('post');
-if(!input.value.trim())return;
-const item=document.createElement('div');
-item.className='card';
-item.textContent=input.value;
-document.getElementById('posts').prepend(item);
-input.value='';
-}
-if("serviceWorker" in navigator){
-navigator.serviceWorker.register("./service-worker.js");
-}
+
+<script type="module">
+  import { initializeApp } from
+    "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBO0tjb_YJK5rpX_vaq9eyz5TTOtrPFbQ4",
+    authDomain: "fantastic-isaac-book-e07d5.firebaseapp.com",
+    projectId: "fantastic-isaac-book-e07d5",
+    storageBucket: "fantastic-isaac-book-e07d5.firebasestorage.app",
+    messagingSenderId: "207307547231",
+    appId: "1:207307547231:web:2376cad3554b097780f1ea"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const $ = id => document.getElementById(id);
+  const message = text => $("message").textContent = text;
+
+  function show(section) {
+    ["login", "signup", "forgot", "home"].forEach(id => {
+      $(id).hidden = id !== section;
+      $(id).style.display = id === section ? "block" : "none";
+    });
+    message("");
+  }
+
+  $("showSignup").onclick = () => show("signup");
+  $("showForgot").onclick = () => show("forgot");
+  $("showLogin1").onclick = () => show("login");
+  $("showLogin2").onclick = () => show("login");
+
+  $("signupButton").onclick = async () => {
+    try {
+      await createUserWithEmailAndPassword(
+        auth,
+        $("signupEmail").value.trim(),
+        $("signupPassword").value
+      );
+      message("Account created successfully!");
+    } catch (error) {
+      message(error.message);
+    }
+  };
+
+  $("loginButton").onclick = async () => {
+    try {
+      await signInWithEmailAndPassword(
+        auth,
+        $("loginEmail").value.trim(),
+        $("loginPassword").value
+      );
+      message("Login successful!");
+    } catch (error) {
+      message(error.message);
+    }
+  };
+
+  $("resetButton").onclick = async () => {
+    try {
+      await sendPasswordResetEmail(
+        auth,
+        $("forgotEmail").value.trim()
+      );
+      message("Password reset email sent. Check your inbox.");
+    } catch (error) {
+      message(error.message);
+    }
+  };
+
+  $("logoutButton").onclick = async () => {
+    try {
+      await signOut(auth);
+      show("login");
+    } catch (error) {
+      message(error.message);
+    }
+  };
+
+  onAuthStateChanged(auth, user => {
+    if (user) show("home");
+    else show("login");
+  });
 </script>
+
 </body>
 </html>
