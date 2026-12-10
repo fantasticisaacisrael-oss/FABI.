@@ -154,11 +154,12 @@ import {
       $("loginPassword").value
     );
 
-    if (!result.user.emailVerified) {
-      await signOut(auth);
-      message("Please verify your email before logging in.");
-      return;
-    }
+   if (!result.user.emailVerified) {
+  await sendEmailVerification(result.user);
+  await signOut(auth);
+  message("A verification email has been sent. Check your inbox and spam folder.");
+  return;
+}
 
     message("Login successful!");
   } catch (error) {
