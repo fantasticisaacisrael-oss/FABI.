@@ -338,7 +338,15 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  query,
+  orderBy,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyBO0tjb_YJK5rpX_vaq9eyz5TTOtrPFbQ4",
   authDomain: "fantastic-isaac-book-e07d5.firebaseapp.com",
@@ -350,6 +358,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 
 function setStatus(text) {
@@ -364,10 +373,11 @@ window.showAuth = function(section) {
   setStatus("");
 };
 
-function showApp(user) {
+ function showApp(user) {
   $("authArea").hidden = true;
   $("appArea").hidden = false;
   $("userEmail").textContent = "Logged in as: " + user.email;
+  loadPosts();
 }
 
 function showLogin() {
@@ -442,6 +452,11 @@ onAuthStateChanged(auth, async user => {
   if (user && user.emailVerified) {
     showApp(user);
   } else {
+    if (unsubscribePosts) {
+      unsubscribePosts();
+      unsubscribePosts = null;
+    }
+
     if (user) await signOut(auth);
     showLogin();
   }
@@ -457,36 +472,67 @@ document.querySelectorAll("nav button").forEach(button => {
   });
 });
 
-// CREATE LOCAL DEMO POSTS
-$("postButton").onclick = () => {
-  const text = $("postText").value.trim();
+// FIRESTORE POSTS
+let unsubscribePosts = null;
 
-  if (!text) {
-    alert("Please write something first.");
+function loadPosts() {
+  if (unsubscribePosts) unsubscribePosts();
+
+  const postsQuery = query(
+    collection(db, "posts"),
+    orderBy("createdAt", "desc")
+  );
+
+  unsubscribePosts = onSnapshot(postsQuery, snapshot => {
+    const list = $("postList");
+    list.replaceChildren();
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+
+      const post = document.createElement("div");
+      post.className = "post";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "FABI Member";
+
+      const content = document.createElement("p");
+      content.textContent = data.text || "";
+
+      post.append(heading, content);
+      list.append(post);
+    });
+  }, error => {
+    console.error(error);
+    alert("Could not load posts: " + error.message);
+  });
+}
+
+$("postButton").onclick = async () => {
+  const text = $("postText").value.trim();
+  const user = auth.currentUser;
+
+  if (!text || !user || !user.emailVerified) {
+    alert("Please write a post and log in with a verified email.");
     return;
   }
 
-  const post = document.createElement("div");
-  post.className = "post";
+  try {
+    $("postButton").disabled = true;
 
-  const heading = document.createElement("h3");
-  heading.textContent = "FABI Member";
+    await addDoc(collection(db, "posts"), {
+      uid: user.uid,
+      text: text,
+      createdAt: serverTimestamp()
+    });
 
-  const content = document.createElement("p");
-  content.textContent = text;
-
-  const like = document.createElement("button");
-  like.textContent = "Like";
-
-  let liked = false;
-  like.onclick = () => {
-    liked = !liked;
-    like.textContent = liked ? "Liked" : "Like";
-  };
-
-  post.append(heading, content, like);
-  $("postList").prepend(post);
-  $("postText").value = "";
+    $("postText").value = "";
+    alert("Your post has been saved!");
+  } catch (error) {
+    alert("Post failed: " + error.message);
+  } finally {
+    $("postButton").disabled = false;
+  }
 };
 
 // DARK MODE
