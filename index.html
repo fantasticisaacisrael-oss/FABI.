@@ -2,95 +2,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FANTASTIC ISAAC BOOK</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      margin: 0;
-      padding: 25px;
-      text-align: center;
-    }
-    .container {
-      max-width: 400px;
-      margin: 35px auto;
-      padding: 25px;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 2px 12px #0002;
-    }
-    h1 { color: #b8860b; }
-    input, button {
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      box-sizing: border-box;
-      border-radius: 7px;
-      font-size: 16px;
-    }
-    input { border: 1px solid #ccc; }
-    button {
-      border: none;
-      background: #d4af37;
-      color: white;
-      cursor: pointer;
-    }
-    button:hover { background: #b8860b; }
-    .link {
-      color: #9b7600;
-      cursor: pointer;
-      margin: 12px;
-      display: inline-block;
-    }
-    #message { overflow-wrap: anywhere; }
-    #home { display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FANTASTIC ISAAC BOOK - FABI</title>
+
+<style>
+:root {
+  --gold: #d4af37;
+  --darkgold: #a98212;
+  --bg: #f4f4f4;
+  --card: #ffffff;
+  --text: #222222;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+body.dark {
+  --bg: #171717;
+  --card: #262626;
+  --text: #ffffff;
+}
+header {
+  background: var(--card);
+  border-bottom: 3px solid var(--gold);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.logo {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+}
+button {
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  padding: 11px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover { background: var(--darkgold); }
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--text);
+}
+.container {
+  max-width: 950px;
+  margin: 20px auto;
+  padding: 12px;
+}
+.card {
+  background: var(--card);
+  padding: 17px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px #0001;
+}
+h1, h2, h3 { color: var(--gold); }
+nav {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 12px;
+  background: var(--card);
+}
+nav button {
+  white-space: nowrap;
+}
+.page { display: none; }
+.page.active { display: block; }
+.auth {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 22px;
+  background: var(--card);
+  border-radius: 12px;
+}
+.auth-section { display: none; }
+.auth-section.active { display: block; }
+.link {
+  color: var(--darkgold);
+  cursor: pointer;
+  display: inline-block;
+  margin: 10px;
+}
+.post {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+}
+.small { color: #888; font-size: 13px; }
+#status { overflow-wrap: anywhere; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 12px;
+}
+.feature {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e0c66c;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
+<!-- LOGIN AND ACCOUNT -->
+<div id="authArea" class="auth">
   <h1>FABI</h1>
   <h3>FANTASTIC ISAAC BOOK</h3>
   <p>Your world. Your friends. Your community.</p>
 
-  <section id="login">
+  <div id="login" class="auth-section active">
     <h2>Login</h2>
     <input id="loginEmail" type="email" placeholder="Email address">
     <input id="loginPassword" type="password" placeholder="Password">
     <button id="loginButton">Login</button>
-    <span class="link" id="showSignup">Create Account</span>
-    <span class="link" id="showForgot">Forgot Password?</span>
-  </section>
+    <br>
+    <span class="link" onclick="showAuth('signup')">Create Account</span>
+    <span class="link" onclick="showAuth('forgot')">Forgot Password?</span>
+  </div>
 
-  <section id="signup" hidden>
+  <div id="signup" class="auth-section">
     <h2>Create Account</h2>
     <input id="signupEmail" type="email" placeholder="Email address">
-    <input id="signupPassword" type="password" placeholder="Password (at least 6 characters)">
+    <input id="signupPassword" type="password" placeholder="Password (6 characters minimum)">
     <button id="signupButton">Create Account</button>
-    <span class="link" id="showLogin1">Back to Login</span>
-  </section>
+    <br>
+    <span class="link" onclick="showAuth('login')">Back to Login</span>
+  </div>
 
-  <section id="forgot" hidden>
+  <div id="forgot" class="auth-section">
     <h2>Reset Password</h2>
-    <input id="forgotEmail" type="email" placeholder="Your email address">
+    <input id="forgotEmail" type="email" placeholder="Email address">
     <button id="resetButton">Send Reset Email</button>
-    <span class="link" id="showLogin2">Back to Login</span>
-  </section>
+    <br>
+    <span class="link" onclick="showAuth('login')">Back to Login</span>
+  </div>
 
-  <section id="home">
+  <p id="status" role="status"></p>
+</div>
+
+<!-- MAIN FABI APP -->
+<div id="appArea" hidden>
+
+<header>
+  <div class="logo">FABI</div>
+  <div>FANTASTIC ISAAC BOOK</div>
+  <button id="logoutButton">Logout</button>
+</header>
+
+<nav>
+  <button data-page="home">Home</button>
+  <button data-page="friends">Friends</button>
+  <button data-page="messages">Messages</button>
+  <button data-page="videos">Videos</button>
+  <button data-page="stories">Stories / Status</button>
+  <button data-page="groups">Groups</button>
+  <button data-page="channels">Channels</button>
+  <button data-page="marketplace">Marketplace</button>
+  <button data-page="notifications">Notifications</button>
+  <button data-page="settings">Settings</button>
+</nav>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="card">
     <h2>Welcome to FABI!</h2>
-    <p>You are logged in.</p>
-    <button id="logoutButton">Logout</button>
-  </section>
+    <p>Your world. Your friends. Your community.</p>
+    <p class="small" id="userEmail"></p>
+  </div>
 
-  <p id="message" role="status"></p>
+  <div class="card">
+    <h2>Create a Post</h2>
+    <textarea id="postText" rows="4" placeholder="What's on your mind?"></textarea>
+    <button id="postButton">Publish Post</button>
+    <p class="small">Choose whether to share a post, story or status in a future update.</p>
+  </div>
+
+  <h2>News Feed</h2>
+  <div id="postList">
+    <div class="post">
+      <h3>Welcome to FABI</h3>
+      <p>Your new social community starts here!</p>
+      <p class="small">FABI Team</p>
+    </div>
+  </div>
+</section>
+
+<!-- FRIENDS -->
+<section id="friends" class="page">
+  <div class="card">
+    <h2>Friends</h2>
+    <p>Find people and connect with friends.</p>
+    <input id="friendSearch" placeholder="Search for people">
+    <button onclick="notice('Friend search will be connected to the user database.')">Search</button>
+    <p class="small">Friend requests and friend lists will be connected to Firebase.</p>
+  </div>
+</section>
+
+<!-- MESSAGES -->
+<section id="messages" class="page">
+  <div class="card">
+    <h2>Messages</h2>
+    <p>Communicate with your friends.</p>
+    <p>Text messages, photos, audio and video messages.</p>
+    <p>Voice calls and video calls.</p>
+    <p>Message translation, scheduled messages and View Once.</p>
+    <p class="small">Messaging and calls require backend services before they can work.</p>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" class="page">
+  <div class="card">
+    <h2>FABI Video Center</h2>
+    <p>Discover short videos and long videos.</p>
+    <p>Video Editor and Creator Studio.</p>
+    <p>Music Library with properly licensed music.</p>
+    <p class="small">Video uploads and playback will be connected to media storage.</p>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section id="stories" class="page">
+  <div class="card">
+    <h2>Stories and Status</h2>
+    <p>Share moments with your friends.</p>
+    <p>Stories and Status are planned to expire after 24 hours.</p>
+    <p class="small">Photo and video sharing will be connected later.</p>
+  </div>
+</section>
+
+<!-- GROUPS -->
+<section id="groups" class="page">
+  <div class="card">
+    <h2>Groups</h2>
+    <p>Create communities and connect with people who share your interests.</p>
+    <button onclick="notice('Group creation will be connected to Firebase.')">Create Group</button>
+  </div>
+</section>
+
+<!-- CHANNELS -->
+<section id="channels" class="page">
+  <div class="card">
+    <h2>Channels</h2>
+    <p>Follow channels and receive updates.</p>
+    <button onclick="notice('Channel creation will be connected to Firebase.')">Create Channel</button>
+  </div>
+</section>
+
+<!-- MARKETPLACE -->
+<section id="marketplace" class="page">
+  <div class="card">
+    <h2>FABI Marketplace</h2>
+    <p>Discover products and services from the community.</p>
+    <p class="small">Listings and advertising will require database and moderation features.</p>
+  </div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="page">
+  <div class="card">
+    <h2>Notifications</h2>
+    <p>Your likes, comments, friend requests and other updates will appear here.</p>
+    <p class="small">Live notifications will be connected later.</p>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+  <div class="card">
+    <h2>Settings</h2>
+    <h3>Appearance</h3>
+    <button id="darkButton">Toggle Dark Mode</button>
+    <h3>Language</h3>
+    <select id="language">
+      <option>English</option>
+      <option>Kinyarwanda</option>
+      <option>French</option>
+      <option>Swahili</option>
+    </select>
+    <h3>Account and Privacy</h3>
+    <p>Profile settings</p>
+    <p>Privacy controls</p>
+    <p>Blocked users and reports</p>
+    <p>Help Center</p>
+    <p>Account deactivation and deletion</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  FANTASTIC ISAAC BOOK · FABI
+  <p>Your world. Your friends. Your community.</p>
+</footer>
 </div>
 
 <script type="module">
-  import { initializeApp } from
-    "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
 import {
   getAuth,
@@ -102,51 +339,69 @@ import {
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBO0tjb_YJK5rpX_vaq9eyz5TTOtrPFbQ4",
-    authDomain: "fantastic-isaac-book-e07d5.firebaseapp.com",
-    projectId: "fantastic-isaac-book-e07d5",
-    storageBucket: "fantastic-isaac-book-e07d5.firebasestorage.app",
-    messagingSenderId: "207307547231",
-    appId: "1:207307547231:web:2376cad3554b097780f1ea"
-  };
+const firebaseConfig = {
+  apiKey: "AIzaSyBO0tjb_YJK5rpX_vaq9eyz5TTOtrPFbQ4",
+  authDomain: "fantastic-isaac-book-e07d5.firebaseapp.com",
+  projectId: "fantastic-isaac-book-e07d5",
+  storageBucket: "fantastic-isaac-book-e07d5.firebasestorage.app",
+  messagingSenderId: "207307547231",
+  appId: "1:207307547231:web:2376cad3554b097780f1ea"
+};
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
 
-  const $ = id => document.getElementById(id);
-  const message = text => $("message").textContent = text;
+function setStatus(text) {
+  $("status").textContent = text;
+}
 
-  function show(section) {
-    ["login", "signup", "forgot", "home"].forEach(id => {
-      $(id).hidden = id !== section;
-      $(id).style.display = id === section ? "block" : "none";
-    });
-    message("");
-  }
+window.showAuth = function(section) {
+  document.querySelectorAll(".auth-section").forEach(item => {
+    item.classList.remove("active");
+  });
+  $(section).classList.add("active");
+  setStatus("");
+};
 
-  $("showSignup").onclick = () => show("signup");
-  $("showForgot").onclick = () => show("forgot");
-  $("showLogin1").onclick = () => show("login");
-  $("showLogin2").onclick = () => show("login");
+function showApp(user) {
+  $("authArea").hidden = true;
+  $("appArea").hidden = false;
+  $("userEmail").textContent = "Logged in as: " + user.email;
+}
 
- $("signupButton").onclick = async () => {
+function showLogin() {
+  $("appArea").hidden = true;
+  $("authArea").hidden = false;
+  showAuth("login");
+}
+
+window.notice = function(text) {
+  alert(text);
+};
+
+// CREATE ACCOUNT
+$("signupButton").onclick = async () => {
   try {
-    const userCredential = await createUserWithEmailAndPassword(
-      auth,
-      $("signupEmail").value.trim(),
-      $("signupPassword").value
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
     );
 
-    await sendEmailVerification(userCredential.user);
+    await sendEmailVerification(result.user);
+    await signOut(auth);
 
-    message("Account created! Check your email to verify your account.");
+    showAuth("login");
+    setStatus("Account created! Check your email and verify your account.");
   } catch (error) {
-    message(error.message);
+    setStatus(error.message);
   }
 };
 
- $("loginButton").onclick = async () => {
+// LOGIN
+$("loginButton").onclick = async () => {
   try {
     const result = await signInWithEmailAndPassword(
       auth,
@@ -154,48 +409,90 @@ import {
       $("loginPassword").value
     );
 
-   if (!result.user.emailVerified) {
-  await sendEmailVerification(result.user);
-  await signOut(auth);
-  message("A verification email has been sent. Check your inbox and spam folder.");
-  return;
-}
-
-    message("Login successful!");
+    if (!result.user.emailVerified) {
+      await sendEmailVerification(result.user);
+      await signOut(auth);
+      setStatus("Please verify your email. A verification email has been sent.");
+      return;
+    }
   } catch (error) {
-    message(error.message);
+    setStatus(error.message);
   }
 };
 
-  $("resetButton").onclick = async () => {
-    try {
-      await sendPasswordResetEmail(
-        auth,
-        $("forgotEmail").value.trim()
-      );
-      message("Password reset email sent. Check your inbox.");
-    } catch (error) {
-      message(error.message);
-    }
-  };
+// RESET PASSWORD
+$("resetButton").onclick = async () => {
+  try {
+    await sendPasswordResetEmail(
+      auth, $("forgotEmail").value.trim()
+    );
+    setStatus("Password reset email sent. Check your inbox.");
+  } catch (error) {
+    setStatus(error.message);
+  }
+};
 
-  $("logoutButton").onclick = async () => {
-    try {
-      await signOut(auth);
-      show("login");
-    } catch (error) {
-      message(error.message);
-    }
-  };
+// LOGOUT
+$("logoutButton").onclick = async () => {
+  await signOut(auth);
+};
 
+// AUTHENTICATION CHECK
 onAuthStateChanged(auth, async user => {
   if (user && user.emailVerified) {
-    show("home");
+    showApp(user);
   } else {
     if (user) await signOut(auth);
-    show("login");
+    showLogin();
   }
 });
+
+// NAVIGATION
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.remove("active");
+    });
+    $(button.dataset.page).classList.add("active");
+  });
+});
+
+// CREATE LOCAL DEMO POSTS
+$("postButton").onclick = () => {
+  const text = $("postText").value.trim();
+
+  if (!text) {
+    alert("Please write something first.");
+    return;
+  }
+
+  const post = document.createElement("div");
+  post.className = "post";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "FABI Member";
+
+  const content = document.createElement("p");
+  content.textContent = text;
+
+  const like = document.createElement("button");
+  like.textContent = "Like";
+
+  let liked = false;
+  like.onclick = () => {
+    liked = !liked;
+    like.textContent = liked ? "Liked" : "Like";
+  };
+
+  post.append(heading, content, like);
+  $("postList").prepend(post);
+  $("postText").value = "";
+};
+
+// DARK MODE
+$("darkButton").onclick = () => {
+  document.body.classList.toggle("dark");
+};
 </script>
 
 </body>
