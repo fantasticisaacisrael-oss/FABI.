@@ -184,18 +184,20 @@ footer {
   <button id="logoutButton">Logout</button>
 </header>
 
+
 <nav>
-  <button data-page="home">Home</button>
-  <button data-page="friends">Friends</button>
-  <button data-page="messages">Messages</button>
-  <button data-page="videos">Videos</button>
-  <button data-page="stories">Stories / Status</button>
-  <button data-page="groups">Groups</button>
-  <button data-page="channels">Channels</button>
-  <button data-page="marketplace">Marketplace</button>
-  <button data-page="notifications">Notifications</button>
-  <button data-page="settings">Settings</button>
+  <button data-page="home">🏠 Home</button>
+  <button data-page="friends">👥 Friends</button>
+  <button data-page="messages">💬 Messages</button>
+  <button data-page="videos">🎬 Videos</button>
+  <button data-page="stories">⭕ Stories / Status</button>
+  <button data-page="groups">👨‍👩‍👧‍👦 Groups</button>
+  <button data-page="channels">📢 Channels</button>
+  <button data-page="marketplace">🛍️ Marketplace</button>
+  <button data-page="notifications">🔔 Notifications</button>
+  <button data-page="settings">⚙️ Settings</button>
 </nav>
+
 
 <main class="container">
 
@@ -504,12 +506,19 @@ function loadPosts() {
       post.className = "post";
 
       const heading = document.createElement("h3");
-      heading.textContent = "FABI Member";
+heading.textContent = data.email || "FABI Member";
 
       const content = document.createElement("p");
       content.textContent = data.text || "";
 
-      post.append(heading, content);
+     const date = document.createElement("p");
+date.className = "small";
+
+if (data.createdAt) {
+  date.textContent = data.createdAt.toDate().toLocaleString();
+}
+
+post.append(heading, content, date);
       list.append(post);
     });
   }, error => {
@@ -532,6 +541,7 @@ $("postButton").onclick = async () => {
 
     await addDoc(collection(db, "posts"), {
       uid: user.uid,
+      email: user.email,
       text: text,
       createdAt: serverTimestamp()
     });
