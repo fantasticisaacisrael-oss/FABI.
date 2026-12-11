@@ -137,15 +137,46 @@ footer {
   <h3>FANTASTIC ISAAC BOOK</h3>
   <p>Your world. Your friends. Your community.</p>
 
-  <div id="login" class="auth-section active">
-    <h2>Login</h2>
-    <input id="loginEmail" type="email" placeholder="Email address">
-    <input id="loginPassword" type="password" placeholder="Password">
+ 
+<div id="login" class="auth-section active">
+  <h2>Login to FABI</h2>
+
+  <button type="button" onclick="showLoginMethod('email')">
+    Email
+  </button>
+
+  <button type="button" onclick="showLoginMethod('phone')">
+    Telephone
+  </button>
+
+  <div id="emailLoginFields">
+    <h3>Email Login</h3>
+    <input id="loginEmail" type="email"
+      placeholder="Email address">
+    <input id="loginPassword" type="password"
+      placeholder="Password">
     <button id="loginButton">Login</button>
-    <br>
-    <span class="link" onclick="showAuth('signup')">Create Account</span>
-    <span class="link" onclick="showAuth('forgot')">Forgot Password?</span>
   </div>
+
+  <div id="phoneLoginFields" hidden>
+    <h3>Telephone Login</h3>
+    <input id="loginPhone" type="tel"
+      placeholder="+2507XXXXXXXX">
+    <p>SMS verification will be enabled after setup.</p>
+    <button type="button" disabled>
+      Continue with SMS
+    </button>
+  </div>
+
+  <br>
+  <span class="link" onclick="showAuth('signup')">
+    Create Account
+  </span>
+  <span class="link" onclick="showAuth('forgot')">
+    Forgot Password?
+  </span>
+</div>
+
 
   <div id="signup" class="auth-section">
     <h2>Create Account</h2>
@@ -187,6 +218,7 @@ footer {
 
 <nav>
   <button data-page="home">🏠 Home</button>
+  <button data-page="profile">👤 Profile</button>
   <button data-page="friends">👥 Friends</button>
   <button data-page="messages">💬 Messages</button>
   <button data-page="videos">🎬 Videos</button>
@@ -223,6 +255,35 @@ footer {
       <p>Your new social community starts here!</p>
       <p class="small">FABI Team</p>
     </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+  <div class="card">
+    <h2>My FABI Profile</h2>
+
+    <div style="text-align:center;">
+      <img id="profilePhoto"
+        src="https://placehold.co/120x120?text=FABI"
+        alt="Profile photo"
+        style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+    </div>
+
+    <label>Profile Photo URL</label>
+    <input id="photoURL" type="url"
+      placeholder="Enter photo URL">
+
+    <label>Your Name</label>
+    <input id="displayName" type="text"
+      placeholder="Enter your name">
+
+    <label>About Me</label>
+    <textarea id="bio" rows="4"
+      placeholder="Write something about yourself"></textarea>
+
+    <button id="saveProfile">Save Profile</button>
+    <p id="profileStatus" class="small"></p>
   </div>
 </section>
 
@@ -356,7 +417,10 @@ import {
   query,
   orderBy,
   onSnapshot,
-  serverTimestamp
+  serverTimestamp,
+  doc,
+  getDoc,
+  setDoc
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyBO0tjb_YJK5rpX_vaq9eyz5TTOtrPFbQ4",
@@ -389,6 +453,7 @@ window.showAuth = function(section) {
   $("appArea").hidden = false;
   $("userEmail").textContent = "Logged in as: " + user.email;
   loadPosts();
+   loadProfile(user);
 }
 
 function showLogin() {
@@ -484,6 +549,73 @@ document.querySelectorAll("nav button").forEach(button => {
     $(button.dataset.page).classList.add("active");
   });
 });
+
+// FABI USER PROFILE
+
+async function loadProfile(user) {
+  try {
+    const profileRef = doc(db, "profiles", user.uid);
+    const profileSnap = await getDoc(profileRef);
+
+    if (profileSnap.exists()) {
+      const data = profileSnap.data();
+
+      $("displayName").value = data.displayName || "";
+      $("bio").value = data.bio || "";
+      $("photoURL").value = data.photoURL || "";
+
+      if (data.photoURL) {
+        $("profilePhoto").src = data.photoURL;
+      }
+    }
+  } catch (error) {
+    $("profileStatus").textContent =
+      "Could not load profile: " + error.message;
+  }
+}
+
+$("saveProfile").onclick = async () => {
+  const user = auth.currentUser;
+
+  if (!user || !user.emailVerified) return;
+
+  const displayName = $("displayName").value.trim();
+  const bio = $("bio").value.trim();
+  const photoURL = $("photoURL").value.trim();
+
+  if (!displayName) {
+    $("profileStatus").textContent = "Enter your name first.";
+    return;
+  }
+
+  try {
+    await setDoc(doc(db, "profiles", user.uid), {
+      uid: user.uid,
+      displayName: displayName,
+      bio: bio,
+      photoURL: photoURL,
+      updatedAt: serverTimestamp()
+    });
+
+    $("profilePhoto").src =
+      photoURL || "https://placehold.co/120x120?text=FABI";
+
+    $("profileStatus").textContent = "Profile saved successfully!";
+  } catch (error) {
+    $("profileStatus").textContent =
+      "Save failed: " + error.message;
+  }
+};
+
+// FABI LOGIN METHOD SELECTOR
+
+window.showLoginMethod = function(method) {
+  document.getElementById("emailLoginFields").hidden =
+    method !== "email";
+
+  document.getElementById("phoneLoginFields").hidden =
+    method !== "phone";
+};
 
 // FIRESTORE POSTS
 
