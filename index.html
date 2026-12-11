@@ -195,7 +195,13 @@ footer {
     <span class="link" onclick="showAuth('login')">Back to Login</span>
   </div>
 
-  <p id="status" role="status"></p>
+ 
+<button id="resendVerificationButton" type="button">
+  Resend Verification Email
+</button>
+
+<p id="status" role="status"></p>
+
 </div>
 
 <!-- MAIN FABI APP -->
@@ -496,13 +502,41 @@ $("loginButton").onclick = async () => {
     );
 
     if (!result.user.emailVerified) {
-      await sendEmailVerification(result.user);
-      await signOut(auth);
-      setStatus("Please verify your email. A verification email has been sent.");
-      return;
-    }
+  await signOut(auth);
+  setStatus("Please verify your email, then log in again.");
+  return;
+}
   } catch (error) {
     setStatus(error.message);
+  }
+};
+
+$("resendVerificationButton").onclick = async () => {
+  try {
+    const email = $("loginEmail").value.trim();
+    const password = $("loginPassword").value;
+
+    if (!email || !password) {
+      setStatus("Enter your email and password first.");
+      return;
+    }
+
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    if (result.user.emailVerified) {
+      setStatus("Your email is already verified. You can log in.");
+      await signOut(auth);
+      return;
+    }
+
+    await sendEmailVerification(result.user);
+    await signOut(auth);
+
+    setStatus("Verification email sent. Check your inbox.");
+  } catch (error) {
+    setStatus("Could not send email: " + error.message);
   }
 };
 
