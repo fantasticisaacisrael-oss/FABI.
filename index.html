@@ -679,6 +679,51 @@ window.showLoginMethod = function(method) {
 
 let confirmationResult = null;
 let recaptchaVerifier = null;
+  $("sendPhoneCode").onclick = async () => {
+  const phone = $("loginPhone").value.trim();
+
+  if (!phone) {
+    $("phoneStatus").textContent =
+      "Andika nimero ya telefone.";
+    return;
+  }
+
+  try {
+    $("sendPhoneCode").disabled = true;
+    $("phoneStatus").textContent =
+      "Tegereza, turimo gutegura verification...";
+
+    if (!recaptchaVerifier) {
+      recaptchaVerifier = new RecaptchaVerifier(
+        auth,
+        "recaptcha-container",
+        { size: "normal" }
+      );
+    }
+
+    await recaptchaVerifier.render();
+
+    confirmationResult = await signInWithPhoneNumber(
+      auth,
+      phone,
+      recaptchaVerifier
+    );
+
+    $("phoneCodeArea").hidden = false;
+    $("phoneStatus").textContent =
+      "Verification code yoherejwe. Yandike hano.";
+  } catch (error) {
+    $("phoneStatus").textContent =
+      "Byanze: " + error.message;
+
+    if (recaptchaVerifier) {
+      recaptchaVerifier.clear();
+      recaptchaVerifier = null;
+    }
+  } finally {
+    $("sendPhoneCode").disabled = false;
+  }
+};
 // FIRESTORE POSTS
 
 function loadPosts() {
