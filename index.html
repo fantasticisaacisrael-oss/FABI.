@@ -158,15 +158,36 @@ footer {
     <button id="loginButton">Login</button>
   </div>
 
-  <div id="phoneLoginFields" hidden>
-    <h3>Telephone Login</h3>
-    <input id="loginPhone" type="tel"
-      placeholder="+2507XXXXXXXX">
-    <p>SMS verification will be enabled after setup.</p>
-    <button type="button" disabled>
-      Continue with SMS
+ 
+<div id="phoneLoginFields" hidden>
+  <h3>Telephone Login</h3>
+
+  <label>Telephone Number</label>
+  <input id="loginPhone" type="tel"
+    placeholder="+2507XXXXXXXX">
+
+  <div id="recaptcha-container"></div>
+
+  <button id="sendPhoneCode" type="button">
+    Send Verification Code
+  </button>
+
+  <div id="phoneCodeArea" hidden>
+    <label>Enter Verification Code</label>
+    <input id="phoneVerificationCode"
+      type="text"
+      inputmode="numeric"
+      maxlength="6"
+      placeholder="Enter 6-digit code">
+
+    <button id="verifyPhoneCode" type="button">
+      Verify and Login
     </button>
   </div>
+
+  <p id="phoneStatus" class="small"></p>
+</div>
+
 
   <br>
   <span class="link" onclick="showAuth('signup')">
@@ -460,7 +481,8 @@ window.showAuth = function(section) {
  function showApp(user) {
   $("authArea").hidden = true;
   $("appArea").hidden = false;
-  $("userEmail").textContent = "Logged in as: " + user.email;
+ $("userEmail").textContent =
+  "Logged in as: " + (user.email || user.phoneNumber);
   loadPosts();
    loadProfile(user);
 }
@@ -564,9 +586,9 @@ $("logoutButton").onclick = async () => {
 let unsubscribePosts = null;
 
 onAuthStateChanged(auth, async user => {
-  if (user && user.emailVerified) {
-    showApp(user);
-  } else {
+ if (user && (user.emailVerified || user.phoneNumber)) {
+  showApp(user);
+} else {
     if (unsubscribePosts) {
       unsubscribePosts();
       unsubscribePosts = null;
@@ -653,7 +675,10 @@ window.showLoginMethod = function(method) {
   document.getElementById("phoneLoginFields").hidden =
     method !== "phone";
 };
+// FABI PHONE LOGIN
 
+let confirmationResult = null;
+let recaptchaVerifier = null;
 // FIRESTORE POSTS
 
 function loadPosts() {
