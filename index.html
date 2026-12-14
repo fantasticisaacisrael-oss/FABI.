@@ -199,14 +199,77 @@ footer {
 </div>
 
 
-  <div id="signup" class="auth-section">
-    <h2>Create Account</h2>
-    <input id="signupEmail" type="email" placeholder="Email address">
-    <input id="signupPassword" type="password" placeholder="Password (6 characters minimum)">
-    <button id="signupButton">Create Account</button>
-    <br>
-    <span class="link" onclick="showAuth('login')">Back to Login</span>
+
+<div id="signup" class="auth-section">
+  <h2>Create Your FABI Account</h2>
+
+  <p id="signupProgress">Step 1 of 8</p>
+
+  <div id="signupStep1">
+    <h3>What is your first name?</h3>
+    <input id="signupFirstName" type="text" placeholder="First name">
+    <button type="button" onclick="nextSignupStep(1)">Continue</button>
   </div>
+
+  <div id="signupStep2" hidden>
+    <h3>What is your last name?</h3>
+    <input id="signupLastName" type="text" placeholder="Last name">
+    <button type="button" onclick="previousSignupStep(2)">Back</button>
+    <button type="button" onclick="nextSignupStep(2)">Continue</button>
+  </div>
+
+  <div id="signupStep3" hidden>
+    <h3>Choose your username</h3>
+    <input id="signupUsername" type="text" placeholder="Username">
+    <button type="button" onclick="previousSignupStep(3)">Back</button>
+    <button type="button" onclick="nextSignupStep(3)">Continue</button>
+  </div>
+
+  <div id="signupStep4" hidden>
+    <h3>When is your birthday?</h3>
+    <input id="signupBirthday" type="date">
+    <button type="button" onclick="previousSignupStep(4)">Back</button>
+    <button type="button" onclick="nextSignupStep(4)">Continue</button>
+  </div>
+
+  <div id="signupStep5" hidden>
+    <h3>Choose your gender (optional)</h3>
+    <select id="signupGender">
+      <option value="">Prefer not to say</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+    <button type="button" onclick="previousSignupStep(5)">Back</button>
+    <button type="button" onclick="nextSignupStep(5)">Continue</button>
+  </div>
+
+  <div id="signupStep6" hidden>
+    <h3>What is your email address?</h3>
+    <input id="signupEmail" type="email" placeholder="Email address">
+    <button type="button" onclick="previousSignupStep(6)">Back</button>
+    <button type="button" onclick="nextSignupStep(6)">Continue</button>
+  </div>
+
+  <div id="signupStep7" hidden>
+    <h3>What is your phone number? (Optional)</h3>
+    <input id="signupPhone" type="tel" placeholder="+2507XXXXXXXX">
+    <button type="button" onclick="previousSignupStep(7)">Back</button>
+    <button type="button" onclick="nextSignupStep(7)">Continue</button>
+  </div>
+
+  <div id="signupStep8" hidden>
+    <h3>Create your password</h3>
+    <input id="signupPassword" type="password" placeholder="Password (6 characters minimum)">
+    <button type="button" onclick="previousSignupStep(8)">Back</button>
+    <button id="signupButton" type="button">Create Account</button>
+  </div>
+
+  <p id="signupWizardStatus" role="status"></p>
+
+  <span class="link" onclick="showAuth('login')">Back to Login</span>
+</div>
+
 
   <div id="forgot" class="auth-section">
     <h2>Reset Password</h2>
