@@ -559,6 +559,69 @@ function showLogin() {
 window.notice = function(text) {
   alert(text);
 };
+  
+// FABI SIGNUP WIZARD
+let currentSignupStep = 1;
+
+window.nextSignupStep = function(step) {
+  const requiredFields = {
+    1: "signupFirstName",
+    2: "signupLastName",
+    3: "signupUsername",
+    4: "signupBirthday",
+    6: "signupEmail"
+  };
+
+  const fieldId = requiredFields[step];
+
+  if (fieldId && !$(fieldId).value.trim()) {
+    $("signupWizardStatus").textContent = "Please complete this field.";
+    return;
+  }
+
+  if (step === 3) {
+    const username = $("signupUsername").value.trim();
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+      $("signupWizardStatus").textContent =
+        "Username must be 3–20 characters and use letters, numbers or _.";
+      return;
+    }
+  }
+
+  if (step === 6 && !$("signupEmail").value.includes("@")) {
+    $("signupWizardStatus").textContent = "Enter a valid email address.";
+    return;
+  }
+
+  if (step === 7) {
+    const phone = $("signupPhone").value.trim();
+    if (phone && !/^\+?[0-9]{9,15}$/.test(phone)) {
+      $("signupWizardStatus").textContent = "Enter a valid phone number.";
+      return;
+    }
+  }
+
+  $("signupStep" + step).hidden = true;
+  $("signupStep" + (step + 1)).hidden = false;
+  currentSignupStep = step + 1;
+
+  $("signupProgress").textContent =
+    "Step " + currentSignupStep + " of 8";
+
+  $("signupWizardStatus").textContent = "";
+};
+
+window.previousSignupStep = function(step) {
+  $("signupStep" + step).hidden = true;
+  $("signupStep" + (step - 1)).hidden = false;
+  currentSignupStep = step - 1;
+
+  $("signupProgress").textContent =
+    "Step " + currentSignupStep + " of 8";
+
+  $("signupWizardStatus").textContent = "";
+};
+
 
 // CREATE ACCOUNT
 $("signupButton").onclick = async () => {
