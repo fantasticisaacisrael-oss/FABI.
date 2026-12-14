@@ -623,25 +623,66 @@ window.previousSignupStep = function(step) {
 };
 
 
-// CREATE ACCOUNT
+
+ // CREATE ACCOUNT
 $("signupButton").onclick = async () => {
+  const button = $("signupButton");
+
   try {
+    const firstName = $("signupFirstName").value.trim();
+    const lastName = $("signupLastName").value.trim();
+    const username = $("signupUsername").value.trim();
+    const birthday = $("signupBirthday").value;
+    const gender = $("signupGender").value;
     const email = $("signupEmail").value.trim();
+    const phone = $("signupPhone").value.trim();
     const password = $("signupPassword").value;
+
+    if (!firstName || !lastName || !username || !birthday || !email || !password) {
+      $("signupWizardStatus").textContent =
+        "Please complete all required fields.";
+      return;
+    }
+
+    if (password.length < 6) {
+      $("signupWizardStatus").textContent =
+        "Password must contain at least 6 characters.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating account...";
 
     const result = await createUserWithEmailAndPassword(
       auth, email, password
     );
+
+    await setDoc(doc(db, "users", result.user.uid), {
+      firstName,
+      lastName,
+      fullName: firstName + " " + lastName,
+      username,
+      birthday,
+      gender,
+      email,
+      phone,
+      createdAt: serverTimestamp()
+    });
 
     await sendEmailVerification(result.user);
     await signOut(auth);
 
     showAuth("login");
     setStatus("Account created! Check your email and verify your account.");
+
   } catch (error) {
-    setStatus(error.message);
+    $("signupWizardStatus").textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account";
   }
 };
+
 
 // LOGIN
 $("loginButton").onclick = async () => {
