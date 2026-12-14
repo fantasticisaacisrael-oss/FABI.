@@ -289,6 +289,27 @@ footer {
 </div>
 
 <!-- MAIN FABI APP -->
+  
+<div id="verificationArea" hidden>
+  <h2>Welcome to FABI!</h2>
+  <h3>Verify Your Account</h3>
+  <p>Choose how you want to verify your account.</p>
+
+  <button id="verifyEmailButton">
+    Verify My Email
+  </button>
+
+  <button id="verifyPhoneButton">
+    Verify My Number
+  </button>
+
+  <button id="skipVerificationButton">
+    Skip for Now
+  </button>
+
+  <p id="verificationStatus"></p>
+</div>
+
 <div id="appArea" hidden>
 
 <header>
@@ -495,7 +516,7 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-    sendEmailVerification,
+  sendEmailVerification,
   sendPasswordResetEmail,
   RecaptchaVerifier,
   signInWithPhoneNumber,
@@ -549,6 +570,46 @@ window.showAuth = function(section) {
   loadPosts();
    loadProfile(user);
 }
+function showVerificationChoice(user) {
+  $("authArea").hidden = true;
+  $("appArea").hidden = true;
+  $("verificationArea").hidden = false;
+
+  $("verifyEmailButton").hidden = !user.email || user.emailVerified;
+  $("verifyPhoneButton").hidden = !user.phoneNumber;
+
+  $("verificationStatus").textContent =
+    "Choose email or phone verification, or skip for now.";
+}
+
+// EMAIL VERIFICATION
+$("verifyEmailButton").onclick = async () => {
+  try {
+    if (!auth.currentUser) return;
+
+    await sendEmailVerification(auth.currentUser);
+
+    $("verificationStatus").textContent =
+      "Verification email sent. Check your inbox.";
+  } catch (error) {
+    $("verificationStatus").textContent = error.message;
+  }
+};
+
+// PHONE VERIFICATION
+$("verifyPhoneButton").onclick = () => {
+  $("verificationStatus").textContent =
+    "Phone verification will be available when a phone number is linked to your account.";
+};
+
+// SKIP VERIFICATION
+$("skipVerificationButton").onclick = () => {
+  $("verificationArea").hidden = true;
+  $("appArea").hidden = false;
+  loadPosts();
+  loadProfile(auth.currentUser);
+};
+
 
 function showLogin() {
   $("appArea").hidden = true;
@@ -670,10 +731,10 @@ $("signupButton").onclick = async () => {
     });
 
     await sendEmailVerification(result.user);
-    await signOut(auth);
 
-    showAuth("login");
-    setStatus("Account created! Check your email and verify your account.");
+showVerificationChoice(result.user);
+
+setStatus("Account created! Choose how to verify your account.");
 
   } catch (error) {
     $("signupWizardStatus").textContent = error.message;
@@ -752,19 +813,24 @@ $("logoutButton").onclick = async () => {
 // AUTHENTICATION CHECK
 let unsubscribePosts = null;
 
+
 onAuthStateChanged(auth, async user => {
- if (user && (user.emailVerified || user.phoneNumber)) {
-  showApp(user);
-} else {
+  if (user) {
+    showApp(user);
+
+    if (!user.emailVerified && !user.phoneNumber) {
+      showVerificationChoice(user);
+    }
+  } else {
     if (unsubscribePosts) {
       unsubscribePosts();
       unsubscribePosts = null;
     }
 
-    if (user) await signOut(auth);
     showLogin();
   }
 });
+
 
 // NAVIGATION
 document.querySelectorAll("nav button").forEach(button => {
