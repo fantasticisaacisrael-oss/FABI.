@@ -724,6 +724,32 @@ let recaptchaVerifier = null;
     $("sendPhoneCode").disabled = false;
   }
 };
+  
+$("verifyPhoneCode").onclick = async () => {
+  const code = $("phoneVerificationCode").value.trim();
+
+  if (!confirmationResult || !code) {
+    $("phoneStatus").textContent =
+      "Andika verification code.";
+    return;
+  }
+
+  try {
+    $("verifyPhoneCode").disabled = true;
+
+    await confirmationResult.confirm(code);
+
+    $("phoneStatus").textContent =
+      "Telefone yemejwe neza. Murakaza neza muri FABI!";
+
+  } catch (error) {
+    $("phoneStatus").textContent =
+      "Verification yanze: " + error.message;
+  } finally {
+    $("verifyPhoneCode").disabled = false;
+  }
+};
+
 // FIRESTORE POSTS
 
 function loadPosts() {
