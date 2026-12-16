@@ -1,1063 +1,306 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FANTASTIC ISAAC BOOK - FABI</title>
-<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#d4af37">
+<title>FANTASTIC ISAAC BOOK | FABI</title>
 <style>
-:root {
-  --gold: #d4af37;
-  --darkgold: #a98212;
-  --bg: #f4f4f4;
-  --card: #ffffff;
-  --text: #222222;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-body.dark {
-  --bg: #171717;
-  --card: #262626;
-  --text: #ffffff;
-}
-header {
-  background: var(--card);
-  border-bottom: 3px solid var(--gold);
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.logo {
-  color: var(--gold);
-  font-size: 25px;
-  font-weight: bold;
-}
-button {
-  background: var(--gold);
-  color: #fff;
-  border: none;
-  padding: 11px 15px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 14px;
-}
-button:hover { background: var(--darkgold); }
-input, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  font-size: 15px;
-  background: var(--card);
-  color: var(--text);
-}
-.container {
-  max-width: 950px;
-  margin: 20px auto;
-  padding: 12px;
-}
-.card {
-  background: var(--card);
-  padding: 17px;
-  border-radius: 12px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px #0001;
-}
-h1, h2, h3 { color: var(--gold); }
-nav {
-  display: flex;
-  gap: 7px;
-  overflow-x: auto;
-  padding: 12px;
-  background: var(--card);
-}
-nav button {
-  white-space: nowrap;
-}
-.page { display: none; }
-.page.active { display: block; }
-.auth {
-  max-width: 420px;
-  margin: 40px auto;
-  padding: 22px;
-  background: var(--card);
-  border-radius: 12px;
-}
-.auth-section { display: none; }
-.auth-section.active { display: block; }
-.link {
-  color: var(--darkgold);
-  cursor: pointer;
-  display: inline-block;
-  margin: 10px;
-}
-.post {
-  background: var(--card);
-  border-radius: 12px;
-  padding: 15px;
-  margin: 15px 0;
-}
-.small { color: #888; font-size: 13px; }
-#status { overflow-wrap: anywhere; }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 12px;
-}
-.feature {
-  background: var(--card);
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #e0c66c;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #888;
-}
+:root{--gold:#d4af37;--gold2:#9d7710;--bg:#f5f5f2;--card:#fff;--text:#202020;--muted:#777;--line:#eadcae;--shadow:0 8px 28px #30250012}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+body.dark{--bg:#141414;--card:#222;--text:#f5f5f5;--muted:#aaa;--line:#51451f;--shadow:0 8px 28px #0005}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;background:var(--gold);color:#201900;font-weight:700;cursor:pointer}button:hover{background:#c49d27}button:disabled{opacity:.55;cursor:wait}
+input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);margin:7px 0 12px}
+label{font-size:13px;font-weight:700;color:var(--muted)}.muted,.small{color:var(--muted);font-size:13px}.hidden,[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;padding:12px 4%;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#f7e7a4,#b68b13);display:grid;place-items:center;color:#332600;font-size:25px;font-weight:900;box-shadow:var(--shadow)}
+.brand strong{font-size:23px;color:var(--gold2)}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.4px}
+.shell{max-width:1200px;margin:auto;padding:20px 16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:17px;box-shadow:var(--shadow)}
+h1,h2,h3{margin-top:0}h2{font-size:22px}.gold{color:var(--gold2)}
+.auth-wrap{max-width:470px;margin:35px auto;padding:0 15px}.auth-card{text-align:left}.auth-card .brand{justify-content:center;margin-bottom:16px}.auth-card h1{text-align:center}.auth-card>p{text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.text-button{background:none;color:var(--gold2);padding:7px;text-decoration:underline}
+.hero{position:relative;overflow:hidden;min-height:310px;border-radius:22px;background:linear-gradient(115deg,#201900,#5b4507 58%,#d4af37);color:white;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;margin-bottom:20px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.04;margin-bottom:12px;color:#fff}.hero p{font-size:17px;max-width:550px;color:#fffde9}
+.hero-art{min-height:210px;border:1px solid #ffffff55;border-radius:20px;background:linear-gradient(145deg,#ffffff20,#ffffff05);display:grid;place-items:center;text-align:center;padding:20px}
+.hero-art .big-logo{font-size:clamp(60px,10vw,110px);font-weight:900;color:#f9e8a5;text-shadow:0 8px 25px #0006}
+.promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:15px 0 22px}
+.promo{min-height:190px;border-radius:18px;padding:18px;color:white;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.promo:after{content:"";position:absolute;width:170px;height:170px;border:25px solid #ffffff25;border-radius:50%;right:-40px;top:-35px}
+.promo>*{position:relative;z-index:1}.promo b{font-size:21px}.promo span{font-size:13px;opacity:.9}
+.promo.one{background:linear-gradient(140deg,#252018,#9b7410)}.promo.two{background:linear-gradient(140deg,#202b35,#49758a)}.promo.three{background:linear-gradient(140deg,#43213d,#b45e80)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px}
+.feature-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px 10px;text-align:center;cursor:pointer;min-height:116px;display:grid;place-items:center;box-shadow:var(--shadow)}
+.feature:hover{transform:translateY(-2px);border-color:var(--gold)}.feature .ico{font-size:39px;display:block;line-height:1}
+.nav{display:flex;gap:8px;overflow:auto;padding:12px 4%;background:var(--card);border-bottom:1px solid var(--line)}
+.nav button{white-space:nowrap;background:transparent;color:var(--text);border:1px solid var(--line);padding:10px 13px}.nav button.active,.nav button:hover{background:var(--gold);color:#211900;border-color:var(--gold)}
+.page{display:none}.page.active{display:block}
+.post{padding:15px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--card)}
+.empty{padding:25px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.media-preview{width:100%;max-height:300px;object-fit:contain;background:#111;border-radius:12px;margin-top:10px}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+.status{min-height:20px;color:var(--gold2);font-size:13px;overflow-wrap:anywhere}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{min-height:130px}.promo-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:10px 14px}.shell{padding:14px 10px}}
 </style>
 </head>
-
 <body>
-
-<!-- LOGIN AND ACCOUNT -->
-<div id="authArea" class="auth">
-  <h1>FABI</h1>
-  <h3>FANTASTIC ISAAC BOOK</h3>
-  <p>Your world. Your friends. Your community.</p>
-
- 
-<div id="login" class="auth-section active">
-  <h2>Login to FABI</h2>
-
-  <button type="button" onclick="showLoginMethod('email')">
-    Email
-  </button>
-
-  <button type="button" onclick="showLoginMethod('phone')">
-    Telephone
-  </button>
-
-  <div id="emailLoginFields">
-    <h3>Email Login</h3>
-    <input id="loginEmail" type="email"
-      placeholder="Email address">
-    <input id="loginPassword" type="password"
-      placeholder="Password">
-    <button id="loginButton">Login</button>
-  </div>
-
- 
-<div id="phoneLoginFields" hidden>
-  <h3>Telephone Login</h3>
-
-  <label>Telephone Number</label>
-  <input id="loginPhone" type="tel"
-    placeholder="+2507XXXXXXXX">
-
-  <div id="recaptcha-container"></div>
-
-  <button id="sendPhoneCode" type="button">
-    Send Verification Code
-  </button>
-
-  <div id="phoneCodeArea" hidden>
-    <label>Enter Verification Code</label>
-    <input id="phoneVerificationCode"
-      type="text"
-      inputmode="numeric"
-      maxlength="6"
-      placeholder="Enter 6-digit code">
-
-    <button id="verifyPhoneCode" type="button">
-      Verify and Login
-    </button>
-  </div>
-
-  <p id="phoneStatus" class="small"></p>
-</div>
-
-
-  <br>
-  <span class="link" onclick="showAuth('signup')">
-    Create Account
-  </span>
-  <span class="link" onclick="showAuth('forgot')">
-    Forgot Password?
-  </span>
-</div>
-
-
-
-<div id="signup" class="auth-section">
-  <h2>Create Your FABI Account</h2>
-
-  <p id="signupProgress">Step 1 of 8</p>
-
-  <div id="signupStep1">
-    <h3>What is your first name?</h3>
-    <input id="signupFirstName" type="text" placeholder="First name">
-    <button type="button" onclick="nextSignupStep(1)">Continue</button>
-  </div>
-
-  <div id="signupStep2" hidden>
-    <h3>What is your last name?</h3>
-    <input id="signupLastName" type="text" placeholder="Last name">
-    <button type="button" onclick="previousSignupStep(2)">Back</button>
-    <button type="button" onclick="nextSignupStep(2)">Continue</button>
-  </div>
-
-  <div id="signupStep3" hidden>
-    <h3>Choose your username</h3>
-    <input id="signupUsername" type="text" placeholder="Username">
-    <button type="button" onclick="previousSignupStep(3)">Back</button>
-    <button type="button" onclick="nextSignupStep(3)">Continue</button>
-  </div>
-
-  <div id="signupStep4" hidden>
-    <h3>When is your birthday?</h3>
-    <input id="signupBirthday" type="date">
-    <button type="button" onclick="previousSignupStep(4)">Back</button>
-    <button type="button" onclick="nextSignupStep(4)">Continue</button>
-  </div>
-
-  <div id="signupStep5" hidden>
-    <h3>Choose your gender (optional)</h3>
-    <select id="signupGender">
-      <option value="">Prefer not to say</option>
-      <option value="Male">Male</option>
-      <option value="Female">Female</option>
-      <option value="Other">Other</option>
-    </select>
-    <button type="button" onclick="previousSignupStep(5)">Back</button>
-    <button type="button" onclick="nextSignupStep(5)">Continue</button>
-  </div>
-
-  <div id="signupStep6" hidden>
-    <h3>What is your email address?</h3>
-    <input id="signupEmail" type="email" placeholder="Email address">
-    <button type="button" onclick="previousSignupStep(6)">Back</button>
-    <button type="button" onclick="nextSignupStep(6)">Continue</button>
-  </div>
-
-  <div id="signupStep7" hidden>
-    <h3>What is your phone number? (Optional)</h3>
-    <input id="signupPhone" type="tel" placeholder="+2507XXXXXXXX">
-    <button type="button" onclick="previousSignupStep(7)">Back</button>
-    <button type="button" onclick="nextSignupStep(7)">Continue</button>
-  </div>
-
-  <div id="signupStep8" hidden>
-    <h3>Create your password</h3>
-    <input id="signupPassword" type="password" placeholder="Password (6 characters minimum)">
-    <button type="button" onclick="previousSignupStep(8)">Back</button>
-    <button id="signupButton" type="button">Create Account</button>
-  </div>
-
-  <p id="signupWizardStatus" role="status"></p>
-
-  <span class="link" onclick="showAuth('login')">Back to Login</span>
-</div>
-
-
-  <div id="forgot" class="auth-section">
-    <h2>Reset Password</h2>
-    <input id="forgotEmail" type="email" placeholder="Email address">
-    <button id="resetButton">Send Reset Email</button>
-    <br>
-    <span class="link" onclick="showAuth('login')">Back to Login</span>
-  </div>
-
- 
-<button id="resendVerificationButton" type="button">
-  Resend Verification Email
-</button>
-
-<p id="status" role="status"></p>
-
-</div>
-
-<!-- MAIN FABI APP -->
-  
-<div id="verificationArea" hidden>
-  <h2>Welcome to FABI!</h2>
-  <h3>Verify Your Account</h3>
-  <p>Choose how you want to verify your account.</p>
-
-  <button id="verifyEmailButton">
-    Verify My Email
-  </button>
-
-  <button id="verifyPhoneButton">
-    Verify My Number
-  </button>
-
-  <button id="skipVerificationButton">
-    Skip for Now
-  </button>
-
-  <p id="verificationStatus"></p>
-</div>
-
-<div id="appArea" hidden>
-
-<header>
-  <div style="display:flex; align-items:center; gap:10px;">
-  <img src="./fabi-logo.png"
-       alt="FABI Logo"
-       style="width:65px; height:65px; object-fit:contain;">
-  <div>
-    <strong style="font-size:22px; color:#d4af37;">FABI</strong>
-    <br>
-    <small>FANTASTIC ISAAC BOOK</small>
-  </div>
-</div>
-  <button id="logoutButton">Logout</button>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">F</div><div><strong>FABI</strong><small>FANTASTIC ISAAC BOOK</small></div></div>
+  <div id="headerActions" class="row" style="flex:0 1 auto"><button id="headerLogin" type="button">Login</button></div>
 </header>
 
-
-<nav>
-  <button data-page="home">🏠 Home</button>
-  <button data-page="profile">👤 Profile</button>
-  <button data-page="friends">👥 Friends</button>
-  <button data-page="messages">💬 Messages</button>
-  <button data-page="videos">🎬 Videos</button>
-  <button data-page="stories">⭕ Stories / Status</button>
-  <button data-page="groups">👨‍👩‍👧‍👦 Groups</button>
-  <button data-page="channels">📢 Channels</button>
-  <button data-page="marketplace">🛍️ Marketplace</button>
-  <button data-page="notifications">🔔 Notifications</button>
-  <button data-page="settings">⚙️ Settings</button>
-</nav>
-
-
-<main class="container">
-
-<!-- HOME -->
-<section id="home" class="page active">
-  <div class="card">
-    <h2>Welcome to FABI!</h2>
-    <p>Your world. Your friends. Your community.</p>
-    <p class="small" id="userEmail"></p>
+<section id="authArea" class="auth-wrap">
+ <div class="card auth-card">
+  <div class="brand"><div class="brand-mark">F</div><div><strong>FABI</strong><small>YOUR WORLD. YOUR COMMUNITY.</small></div></div>
+  <div id="loginPanel">
+   <h2>Welcome back</h2><p class="muted">Sign in to your FABI account.</p>
+   <div class="row"><button type="button" id="emailMode">Email</button><button type="button" id="phoneMode">Phone</button></div>
+   <div id="emailFields"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"><button id="loginButton" type="button" style="width:100%">Login</button></div>
+   <div id="phoneFields" hidden><label>Phone number with country code</label><input id="loginPhone" type="tel" placeholder="+2507XXXXXXXX"><div id="recaptcha-container"></div><button id="sendPhoneCode" type="button" style="width:100%">Send verification code</button><div id="phoneCodeArea" hidden><label>Verification code</label><input id="phoneCode" inputmode="numeric" maxlength="6" placeholder="6-digit code"><button id="confirmPhone" type="button" style="width:100%">Verify and login</button></div><p id="phoneStatus" class="status"></p></div>
+   <div class="row"><button class="text-button" id="showSignup" type="button">Create account</button><button class="text-button" id="showForgot" type="button">Forgot password?</button></div>
   </div>
-
-  <div class="card">
-    <h2>Create a Post</h2>
-    <textarea id="postText" rows="4" placeholder="What's on your mind?"></textarea>
-    <button id="postButton">Publish Post</button>
-    <p class="small">Choose whether to share a post, story or status in a future update.</p>
+  <div id="signupPanel" hidden>
+   <h2>Create your FABI account</h2><p class="muted">Complete the details below.</p>
+   <label>First name</label><input id="firstName" autocomplete="given-name">
+   <label>Last name</label><input id="lastName" autocomplete="family-name">
+   <label>Username</label><input id="username" placeholder="3–20 letters, numbers or underscore">
+   <label>Birthday</label><input id="birthday" type="date">
+   <label>Gender (optional)</label><select id="gender"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Other</option></select>
+   <label>Email</label><input id="signupEmail" type="email" autocomplete="email">
+   <label>Phone (optional)</label><input id="signupPhone" type="tel" placeholder="+2507XXXXXXXX">
+   <label>Password (at least 6 characters)</label><input id="signupPassword" type="password" autocomplete="new-password">
+   <button id="signupButton" type="button" style="width:100%">Create account</button><p id="signupStatus" class="status"></p>
+   <button class="text-button" id="backLogin1" type="button">Back to login</button>
   </div>
-
-  <h2>News Feed</h2>
-  <div id="postList">
-    <div class="post">
-      <h3>Welcome to FABI</h3>
-      <p>Your new social community starts here!</p>
-      <p class="small">FABI Team</p>
-    </div>
-  </div>
+  <div id="forgotPanel" hidden><h2>Reset password</h2><label>Email address</label><input id="forgotEmail" type="email"><button id="resetButton" type="button" style="width:100%">Send reset email</button><p id="forgotStatus" class="status"></p><button class="text-button" id="backLogin2" type="button">Back to login</button></div>
+  <div id="verifyPanel" hidden><h2>Verify your email</h2><p>We sent a verification link to your email. Open it, then return here and check your status.</p><button id="checkVerified" type="button" style="width:100%">I have verified my email</button><button id="resendEmail" type="button" style="width:100%;margin-top:9px">Resend verification email</button><p id="verifyStatus" class="status"></p><button id="verifyLogout" type="button" class="text-button">Sign out</button></div>
+  <p id="authStatus" class="status"></p>
+ </div>
 </section>
 
-<!-- PROFILE -->
-<section id="profile" class="page">
-  <div class="card">
-    <h2>My FABI Profile</h2>
-
-    <div style="text-align:center;">
-      <img id="profilePhoto"
-        src="https://placehold.co/120x120?text=FABI"
-        alt="Profile photo"
-        style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
-    </div>
-
-    <label>Profile Photo URL</label>
-    <input id="photoURL" type="url"
-      placeholder="Enter photo URL">
-
-    <label>Your Name</label>
-    <input id="displayName" type="text"
-      placeholder="Enter your name">
-
-    <label>About Me</label>
-    <textarea id="bio" rows="4"
-      placeholder="Write something about yourself"></textarea>
-
-    <button id="saveProfile">Save Profile</button>
-    <p id="profileStatus" class="small"></p>
-  </div>
+<section id="appArea" hidden>
+ <nav class="nav" id="mainNav">
+  <button class="active" data-page="home">⌂ Home</button><button data-page="profile">♙ Profile</button><button data-page="friends">♧ Friends</button><button data-page="messages">✉ Messages</button><button data-page="videos">▷ Videos</button><button data-page="stories">◉ Stories</button><button data-page="groups">▦ Groups</button><button data-page="channels">▤ Channels</button><button data-page="marketplace">◇ Market</button><button data-page="notifications">♢ Alerts</button><button data-page="settings">⚙ Settings</button>
+ </nav>
+ <main class="shell">
+  <section id="home" class="page active">
+   <div class="hero"><div><p class="gold" style="font-weight:bold;letter-spacing:2px">WELCOME TO FABI</p><h1>Your world.<br>Your friends.<br>Your community.</h1><p>Discover people, share moments and build your community on FABI.</p><button type="button" data-go="videos">Explore FABI</button></div><div class="hero-art"><div><div class="big-logo">FABI</div><b>FANTASTIC ISAAC BOOK</b><p>Connect • Share • Discover</p></div></div></div>
+   <div class="section-head"><h2>Discover FABI</h2><span class="muted">Featured introduction</span></div>
+   <div class="promo-grid">
+    <article class="promo one"><span>FABI COMMUNITY</span><b>Meet your people</b><span>Find friends and communities.</span></article>
+    <article class="promo two"><span>FABI VIDEO</span><b>Watch and discover</b><span>A home for videos and creativity.</span></article>
+    <article class="promo three"><span>FABI MOMENTS</span><b>Share your story</b><span>Photos, stories and updates.</span></article>
+   </div>
+   <div class="section-head"><h2>Explore features</h2><span class="muted">Tap an icon</span></div>
+   <div class="feature-grid">
+    <div class="feature" data-go="profile" role="button" tabindex="0" aria-label="Profile" title="Profile"><span class="ico" aria-hidden="true">👤</span></div>
+    <div class="feature" data-go="friends" role="button" tabindex="0" aria-label="Friends" title="Friends"><span class="ico" aria-hidden="true">👥</span></div>
+    <div class="feature" data-go="messages" role="button" tabindex="0" aria-label="Messages" title="Messages"><span class="ico" aria-hidden="true">💬</span></div>
+    <div class="feature" data-go="videos" role="button" tabindex="0" aria-label="Videos" title="Videos"><span class="ico" aria-hidden="true">🎬</span></div>
+    <div class="feature" data-go="stories" role="button" tabindex="0" aria-label="Stories" title="Stories"><span class="ico" aria-hidden="true">⭕</span></div>
+    <div class="feature" data-go="groups" role="button" tabindex="0" aria-label="Groups" title="Groups"><span class="ico" aria-hidden="true">🌐</span></div>
+    <div class="feature" data-go="channels" role="button" tabindex="0" aria-label="Channels" title="Channels"><span class="ico" aria-hidden="true">📢</span></div>
+    <div class="feature" data-go="marketplace" role="button" tabindex="0" aria-label="Marketplace" title="Marketplace"><span class="ico" aria-hidden="true">🛍️</span></div>
+    <div class="feature" data-go="notifications" role="button" tabindex="0" aria-label="Notifications" title="Notifications"><span class="ico" aria-hidden="true">🔔</span></div>
+    <div class="feature" data-go="settings" role="button" tabindex="0" aria-label="Settings" title="Settings"><span class="ico" aria-hidden="true">⚙️</span></div>
+   </div>
+   <div class="section-head"><h2>Community feed</h2><span class="muted" id="userEmail"></span></div>
+   <div class="card"><h3>Create a post</h3><textarea id="postText" rows="3" placeholder="Share something with your community..."></textarea><button id="postButton" type="button">Publish post</button><p class="small">Posts are available after email verification.</p></div>
+   <div id="postList"><div class="empty">Welcome to FABI! Your community feed will appear here as members start sharing posts.</div></div>
+  </section>
+  <section id="profile" class="page"><div class="card"><h2>My profile</h2><label>Display name</label><input id="displayName"><label>About me</label><textarea id="bio" rows="4"></textarea><label>Profile photo URL</label><input id="photoURL" type="url" placeholder="https://..."><img id="profilePhoto" class="media-preview" style="width:130px;height:130px;border-radius:50%" alt="Profile photo" src="https://placehold.co/130x130?text=FABI"><button id="saveProfile" type="button">Save profile</button><p id="profileStatus" class="status"></p></div></section>
+  <section id="friends" class="page"><div class="card"><h2>Friends</h2><p>Discover people and connect with your community.</p><input id="friendSearch" placeholder="Search people"><button type="button" id="friendSearchButton">Search</button><p class="small">Friend search and friend requests need their database feature to be connected.</p></div></section>
+  <section id="messages" class="page"><div class="card"><h2>Messages</h2><p>Private conversations, photos, audio, video, translation and calls.</p><p class="small">Messaging and calls are planned features; secure chat and call services still need backend implementation.</p></div></section>
+  <section id="videos" class="page"><div class="card"><h2>FABI Video</h2><p>Discover videos and creative work from the FABI community.</p><div class="empty">FABI video feed will appear here when video storage and publishing are connected.</div><h3 style="margin-top:20px">Preview a promotional video on this device</h3><input type="file" id="promoVideoFile" accept="video/*"><video id="promoVideoPreview" class="media-preview" controls hidden></video><p class="small">This is only a local preview. It does not publish or upload the video to FABI.</p></div></section>
+  <section id="stories" class="page"><div class="card"><h2>Stories and Status</h2><p>Share moments with your friends. Stories are planned to expire after 24 hours.</p><div class="empty">Stories will appear here when photo and video uploads are connected.</div></div></section>
+  <section id="groups" class="page"><div class="card"><h2>Groups</h2><p>Create communities around shared interests.</p><div class="empty">Group creation and membership will be connected to the secure database.</div></div></section>
+  <section id="channels" class="page"><div class="card"><h2>Channels</h2><p>Follow channels and receive updates.</p><div class="empty">Channel publishing will be connected in a later backend step.</div></div></section>
+  <section id="marketplace" class="page"><div class="card"><h2>FABI Marketplace</h2><p>Discover products and services from the community.</p><div class="empty">Listings, payments and advertising need moderation and secure backend features.</div></div></section>
+  <section id="notifications" class="page"><div class="card"><h2>Notifications</h2><div class="empty">Your notifications will appear here when live notifications are connected.</div></div></section>
+  <section id="settings" class="page"><div class="card"><h2>Settings</h2><h3>Appearance</h3><button id="darkButton" type="button">Toggle dark mode</button><h3 style="margin-top:20px">Language</h3><select id="language"><option>English</option><option>Kinyarwanda</option><option>French</option><option>Swahili</option></select><h3>Account and privacy</h3><p>Privacy controls, blocked users, reports, help and account deletion will be added with secure backend rules.</p><button id="logoutButton" type="button">Logout</button></div></section>
+ </main>
 </section>
-
-<!-- FRIENDS -->
-<section id="friends" class="page">
-  <div class="card">
-    <h2>Friends</h2>
-    <p>Find people and connect with friends.</p>
-    <input id="friendSearch" placeholder="Search for people">
-    <button onclick="notice('Friend search will be connected to the user database.')">Search</button>
-    <p class="small">Friend requests and friend lists will be connected to Firebase.</p>
-  </div>
-</section>
-
-<!-- MESSAGES -->
-<section id="messages" class="page">
-  <div class="card">
-    <h2>Messages</h2>
-    <p>Communicate with your friends.</p>
-    <p>Text messages, photos, audio and video messages.</p>
-    <p>Voice calls and video calls.</p>
-    <p>Message translation, scheduled messages and View Once.</p>
-    <p class="small">Messaging and calls require backend services before they can work.</p>
-  </div>
-</section>
-
-<!-- VIDEOS -->
-<section id="videos" class="page">
-  <div class="card">
-    <h2>FABI Video Center</h2>
-    <p>Discover short videos and long videos.</p>
-    <p>Video Editor and Creator Studio.</p>
-    <p>Music Library with properly licensed music.</p>
-    <p class="small">Video uploads and playback will be connected to media storage.</p>
-  </div>
-</section>
-
-<!-- STORIES -->
-<section id="stories" class="page">
-  <div class="card">
-    <h2>Stories and Status</h2>
-    <p>Share moments with your friends.</p>
-    <p>Stories and Status are planned to expire after 24 hours.</p>
-    <p class="small">Photo and video sharing will be connected later.</p>
-  </div>
-</section>
-
-<!-- GROUPS -->
-<section id="groups" class="page">
-  <div class="card">
-    <h2>Groups</h2>
-    <p>Create communities and connect with people who share your interests.</p>
-    <button onclick="notice('Group creation will be connected to Firebase.')">Create Group</button>
-  </div>
-</section>
-
-<!-- CHANNELS -->
-<section id="channels" class="page">
-  <div class="card">
-    <h2>Channels</h2>
-    <p>Follow channels and receive updates.</p>
-    <button onclick="notice('Channel creation will be connected to Firebase.')">Create Channel</button>
-  </div>
-</section>
-
-<!-- MARKETPLACE -->
-<section id="marketplace" class="page">
-  <div class="card">
-    <h2>FABI Marketplace</h2>
-    <p>Discover products and services from the community.</p>
-    <p class="small">Listings and advertising will require database and moderation features.</p>
-  </div>
-</section>
-
-<!-- NOTIFICATIONS -->
-<section id="notifications" class="page">
-  <div class="card">
-    <h2>Notifications</h2>
-    <p>Your likes, comments, friend requests and other updates will appear here.</p>
-    <p class="small">Live notifications will be connected later.</p>
-  </div>
-</section>
-
-<!-- SETTINGS -->
-<section id="settings" class="page">
-  <div class="card">
-    <h2>Settings</h2>
-    <h3>Appearance</h3>
-    <button id="darkButton">Toggle Dark Mode</button>
-    <h3>Language</h3>
-    <select id="language">
-      <option>English</option>
-      <option>Kinyarwanda</option>
-      <option>French</option>
-      <option>Swahili</option>
-    </select>
-    <h3>Account and Privacy</h3>
-    <p>Profile settings</p>
-    <p>Privacy controls</p>
-    <p>Blocked users and reports</p>
-    <p>Help Center</p>
-    <p>Account deactivation and deletion</p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  FANTASTIC ISAAC BOOK · FABI
-  <p>Your world. Your friends. Your community.</p>
-</footer>
-</div>
+<footer>FANTASTIC ISAAC BOOK · FABI<br>Your world. Your friends. Your community.</footer>
 
 <script type="module">
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,RecaptchaVerifier,signInWithPhoneNumber,signOut,onAuthStateChanged, reload} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,orderBy,onSnapshot,serverTimestamp,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  RecaptchaVerifier,
-  signInWithPhoneNumber,
-  linkWithPhoneNumber,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  query,
-  orderBy,
-  onSnapshot,
-  serverTimestamp,
-  doc,
-  getDoc,
-  setDoc
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyBO0tjb_YJK5rpX_vaq9eyz5TTOtrPFbQ4",
-  authDomain: "fantastic-isaac-book-e07d5.firebaseapp.com",
-  projectId: "fantastic-isaac-book-e07d5",
-  storageBucket: "fantastic-isaac-book-e07d5.firebasestorage.app",
-  messagingSenderId: "207307547231",
-  appId: "1:207307547231:web:2376cad3554b097780f1ea"
+const firebaseConfig={
+ apiKey:"AIzaSyBO0tjb_YJK5rpX_vaq9eyz5TTOtrPFbQ4",
+ authDomain:"fantastic-isaac-book-e07d5.firebaseapp.com",
+ projectId:"fantastic-isaac-book-e07d5",
+ storageBucket:"fantastic-isaac-book-e07d5.firebasestorage.app",
+ messagingSenderId:"207307547231",
+ appId:"1:207307547231:web:2376cad3554b097780f1ea"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let unsubscribePosts=null,confirmationResult=null,recaptchaVerifier=null;
+let currentUser=null;
+
+function status(id,message){$(id).textContent=message||""}
+function showPanel(name){
+ ["loginPanel","signupPanel","forgotPanel","verifyPanel"].forEach(id=>$(id).hidden=id!==name);
+ status("authStatus","");
+}
+function showLogin(){currentUser=null;$("appArea").hidden=true;$("authArea").hidden=false;$("headerActions").hidden=false;showPanel("loginPanel");}
+function showVerification(user){
+ currentUser=user;$("appArea").hidden=true;$("authArea").hidden=false;$("headerActions").hidden=true;showPanel("verifyPanel");
+ status("verifyStatus","Verification link sent to "+(user.email||"your email")+".");
+}
+function showApp(user){
+ currentUser=user;
+ $("authArea").hidden=true;$("appArea").hidden=false;$("headerActions").hidden=false;
+ $("headerActions").innerHTML='<button id="topLogout" type="button">Logout</button>';
+ $("topLogout").onclick=logout;
+ $("userEmail").textContent=user.email||user.phoneNumber||"FABI member";
+ if(user.emailVerified){loadPosts();loadProfile(user);}
+ else{
+   if(unsubscribePosts){unsubscribePosts();unsubscribePosts=null;}
+   $("postList").innerHTML='<div class="empty">Please verify your email to use the community feed.</div>';
+   status("profileStatus","Verify your email before saving profile details.");
+ }
+}
+async function logout(){try{if(unsubscribePosts){unsubscribePosts();unsubscribePosts=null;}await signOut(auth);showLogin();}catch(e){status("authStatus",e.message)}}
+function goPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+ document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+}
+document.querySelectorAll("#mainNav button").forEach(b=>b.addEventListener("click",()=>goPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>goPage(el.dataset.go)));
+$("headerLogin").onclick=()=>{showLogin();window.scrollTo({top:0,behavior:"smooth"});};
+$("showSignup").onclick=()=>showPanel("signupPanel");
+$("showForgot").onclick=()=>showPanel("forgotPanel");
+$("backLogin1").onclick=$("backLogin2").onclick=()=>showPanel("loginPanel");
+$("emailMode").onclick=()=>{$("emailFields").hidden=false;$("phoneFields").hidden=true;};
+$("phoneMode").onclick=()=>{$("emailFields").hidden=true;$("phoneFields").hidden=false;};
+
+$("signupButton").onclick=async()=>{
+ const btn=$("signupButton");
+ const firstName=$("firstName").value.trim(),lastName=$("lastName").value.trim(),username=$("username").value.trim();
+ const birthday=$("birthday").value,email=$("signupEmail").value.trim(),phone=$("signupPhone").value.trim(),password=$("signupPassword").value;
+ if(!firstName||!lastName||!username||!birthday||!email||!password){status("signupStatus","Please complete all required fields.");return;}
+ if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){status("signupStatus","Username must be 3–20 characters using letters, numbers or underscore.");return;}
+ if(password.length<6){status("signupStatus","Password must contain at least 6 characters.");return;}
+ if(phone&&!/^\+?[0-9]{9,15}$/.test(phone)){status("signupStatus","Enter a valid phone number including country code.");return;}
+ btn.disabled=true;status("signupStatus","Creating account...");
+ try{
+  const cred=await createUserWithEmailAndPassword(auth,email,password);
+  try{await setDoc(doc(db,"users",cred.user.uid),{firstName,lastName,fullName:firstName+" "+lastName,username,birthday,gender:$("gender").value,email,phone,createdAt:serverTimestamp()});}
+  catch(profileError){console.warn("Account created; profile details could not yet be saved:",profileError);}
+  await sendEmailVerification(cred.user);
+  showVerification(cred.user);
+ }catch(e){status("signupStatus",friendlyError(e));}
+ finally{btn.disabled=false;}
+};
+$("loginButton").onclick=async()=>{
+ try{
+  const cred=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);
+  await reload(cred.user);
+  if(!cred.user.emailVerified){showVerification(cred.user);return;}
+  showApp(cred.user);
+ }catch(e){status("authStatus",friendlyError(e));}
+};
+$("resetButton").onclick=async()=>{
+ try{await sendPasswordResetEmail(auth,$("forgotEmail").value.trim());status("forgotStatus","Password reset email sent. Check your inbox.");}
+ catch(e){status("forgotStatus",friendlyError(e));}
+};
+$("checkVerified").onclick=async()=>{
+ try{if(!auth.currentUser){status("verifyStatus","Please log in again.");return;}await reload(auth.currentUser);
+  if(auth.currentUser.emailVerified){showApp(auth.currentUser);status("profileStatus","Email verified. Welcome to FABI!");}
+  else status("verifyStatus","Email is not verified yet. Open the link in your inbox, then try again.");
+ }catch(e){status("verifyStatus",friendlyError(e));}
+};
+$("resendEmail").onclick=async()=>{
+ try{if(!auth.currentUser)throw new Error("Please log in again.");await sendEmailVerification(auth.currentUser);status("verifyStatus","A new verification email has been sent.");}
+ catch(e){status("verifyStatus",friendlyError(e));}
+};
+$("verifyLogout").onclick=logout;
+
+$("sendPhoneCode").onclick=async()=>{
+ const phone=$("loginPhone").value.trim();
+ if(!phone){status("phoneStatus","Enter your phone number with country code.");return;}
+ try{
+  $("sendPhoneCode").disabled=true;
+  if(!recaptchaVerifier)recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+  await recaptchaVerifier.render();
+  confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+  $("phoneCodeArea").hidden=false;status("phoneStatus","Code sent. Enter the code you received.");
+ }catch(e){status("phoneStatus",friendlyError(e));if(recaptchaVerifier){recaptchaVerifier.clear();recaptchaVerifier=null;}}
+ finally{$("sendPhoneCode").disabled=false;}
+};
+$("confirmPhone").onclick=async()=>{
+ try{if(!confirmationResult)throw new Error("Request a verification code first.");const result=await confirmationResult.confirm($("phoneCode").value.trim());showApp(result.user);}
+ catch(e){status("phoneStatus",friendlyError(e));}
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = id => document.getElementById(id);
-
-function setStatus(text) {
-  $("status").textContent = text;
+async function loadProfile(user){
+ try{const snap=await getDoc(doc(db,"profiles",user.uid));if(snap.exists()){
+  const d=snap.data();$("displayName").value=d.displayName||"";$("bio").value=d.bio||"";$("photoURL").value=d.photoURL||"";
+  if(d.photoURL)$("profilePhoto").src=d.photoURL;
+ }else if(user.displayName){$("displayName").value=user.displayName;}}
+ catch(e){status("profileStatus","Could not load profile: "+friendlyError(e));}
 }
-
-window.showAuth = function(section) {
-  document.querySelectorAll(".auth-section").forEach(item => {
-    item.classList.remove("active");
+$("saveProfile").onclick=async()=>{
+ const user=auth.currentUser;if(!user||!user.emailVerified){status("profileStatus","Verify your email before saving your profile.");return;}
+ const displayName=$("displayName").value.trim(),bio=$("bio").value.trim(),photoURL=$("photoURL").value.trim();
+ if(!displayName){status("profileStatus","Enter your name first.");return;}
+ try{await setDoc(doc(db,"profiles",user.uid),{uid:user.uid,displayName,bio,photoURL,updatedAt:serverTimestamp()},{merge:true});
+  $("profilePhoto").src=photoURL||"https://placehold.co/130x130?text=FABI";status("profileStatus","Profile saved successfully.");}
+ catch(e){status("profileStatus","Save failed: "+friendlyError(e));}
+};
+function loadPosts(){
+ if(!auth.currentUser?.emailVerified)return;
+ if(unsubscribePosts)unsubscribePosts();
+ const list=$("postList");
+ const q=query(collection(db,"posts"),orderBy("createdAt","desc"));
+ unsubscribePosts=onSnapshot(q,snap=>{
+  list.replaceChildren();
+  if(snap.empty){list.innerHTML='<div class="empty">No community posts yet. Be the first to share something!</div>';return;}
+  snap.forEach(item=>{
+   const d=item.data(),article=document.createElement("article");article.className="post";
+   const h=document.createElement("h3");h.textContent=d.email||"FABI Member";
+   const p=document.createElement("p");p.textContent=d.text||"";
+   const small=document.createElement("p");small.className="small";small.textContent=d.createdAt?.toDate?d.createdAt.toDate().toLocaleString():"";
+   article.append(h,p,small);list.append(article);
   });
-  $(section).classList.add("active");
-  setStatus("");
-};
-
- function showApp(user) {
-  $("authArea").hidden = true;
-  $("appArea").hidden = false;
- $("userEmail").textContent =
-  "Logged in as: " + (user.email || user.phoneNumber);
-  loadPosts();
-   loadProfile(user);
+ },e=>{console.error(e);list.innerHTML='<div class="empty">Could not load posts. Check your Firestore security rules.</div>';});
 }
-function showVerificationChoice(user) {
-  $("authArea").hidden = true;
-  $("appArea").hidden = true;
-  $("verificationArea").hidden = false;
-
-  $("verifyEmailButton").hidden = !user.email || user.emailVerified;
-  $("verifyPhoneButton").hidden = !user.phoneNumber;
-
-  $("verificationStatus").textContent =
-    "Choose email or phone verification, or skip for now.";
+$("postButton").onclick=async()=>{
+ const user=auth.currentUser,textValue=$("postText").value.trim();
+ if(!user||!user.emailVerified){alert("Please verify your email before posting.");return;}
+ if(!textValue){alert("Write something before publishing.");return;}
+ try{$("postButton").disabled=true;await addDoc(collection(db,"posts"),{uid:user.uid,email:user.email,text:textValue,createdAt:serverTimestamp()});$("postText").value="";}
+ catch(e){alert("Post could not be saved: "+friendlyError(e));}
+ finally{$("postButton").disabled=false;}
+};
+$("darkButton").onclick=()=>document.body.classList.toggle("dark");
+$("logoutButton").onclick=logout;
+$("friendSearchButton").onclick=()=>alert("Friend search will be connected after the secure users search is implemented.");
+$("promoVideoFile").onchange=()=>{
+ const file=$("promoVideoFile").files?.[0];if(!file)return;
+ const video=$("promoVideoPreview");if(video.dataset.objectUrl)URL.revokeObjectURL(video.dataset.objectUrl);
+ const url=URL.createObjectURL(file);video.dataset.objectUrl=url;video.src=url;video.hidden=false;
+};
+function friendlyError(e){
+ const code=e?.code||"";
+ if(code.includes("auth/email-already-in-use"))return "This email already has an account. Please log in.";
+ if(code.includes("auth/invalid-email"))return "Enter a valid email address.";
+ if(code.includes("auth/weak-password"))return "Choose a stronger password (at least 6 characters).";
+ if(code.includes("auth/invalid-credential")||code.includes("auth/wrong-password"))return "Email or password is incorrect.";
+ if(code.includes("auth/too-many-requests"))return "Too many attempts. Wait a while before trying again.";
+ if(code.includes("auth/operation-not-allowed"))return "This sign-in method is not enabled in Firebase Authentication.";
+ if(code.includes("auth/unauthorized-domain"))return "This website domain is not authorized in Firebase Authentication.";
+ return e?.message||"Something went wrong. Please try again.";
 }
-
-// EMAIL VERIFICATION
-$("verifyEmailButton").onclick = async () => {
-  try {
-    if (!auth.currentUser) return;
-
-    await sendEmailVerification(auth.currentUser);
-
-    $("verificationStatus").textContent =
-      "Verification email sent. Check your inbox.";
-  } catch (error) {
-    $("verificationStatus").textContent = error.message;
-  }
-};
-
-// PHONE VERIFICATION
-$("verifyPhoneButton").onclick = () => {
-  $("verificationStatus").textContent =
-    "Phone verification will be available when a phone number is linked to your account.";
-};
-
-// SKIP VERIFICATION
-$("skipVerificationButton").onclick = () => {
-  $("verificationArea").hidden = true;
-  $("appArea").hidden = false;
-  loadPosts();
-  loadProfile(auth.currentUser);
-};
-
-
-function showLogin() {
-  $("appArea").hidden = true;
-  $("authArea").hidden = false;
-  showAuth("login");
-}
-
-window.notice = function(text) {
-  alert(text);
-};
-  
-// FABI SIGNUP WIZARD
-let currentSignupStep = 1;
-
-window.nextSignupStep = function(step) {
-  const requiredFields = {
-    1: "signupFirstName",
-    2: "signupLastName",
-    3: "signupUsername",
-    4: "signupBirthday",
-    6: "signupEmail"
-  };
-
-  const fieldId = requiredFields[step];
-
-  if (fieldId && !$(fieldId).value.trim()) {
-    $("signupWizardStatus").textContent = "Please complete this field.";
-    return;
-  }
-
-  if (step === 3) {
-    const username = $("signupUsername").value.trim();
-    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-      $("signupWizardStatus").textContent =
-        "Username must be 3–20 characters and use letters, numbers or _.";
-      return;
-    }
-  }
-
-  if (step === 6 && !$("signupEmail").value.includes("@")) {
-    $("signupWizardStatus").textContent = "Enter a valid email address.";
-    return;
-  }
-
-  if (step === 7) {
-    const phone = $("signupPhone").value.trim();
-    if (phone && !/^\+?[0-9]{9,15}$/.test(phone)) {
-      $("signupWizardStatus").textContent = "Enter a valid phone number.";
-      return;
-    }
-  }
-
-  $("signupStep" + step).hidden = true;
-  $("signupStep" + (step + 1)).hidden = false;
-  currentSignupStep = step + 1;
-
-  $("signupProgress").textContent =
-    "Step " + currentSignupStep + " of 8";
-
-  $("signupWizardStatus").textContent = "";
-};
-
-window.previousSignupStep = function(step) {
-  $("signupStep" + step).hidden = true;
-  $("signupStep" + (step - 1)).hidden = false;
-  currentSignupStep = step - 1;
-
-  $("signupProgress").textContent =
-    "Step " + currentSignupStep + " of 8";
-
-  $("signupWizardStatus").textContent = "";
-};
-
-
-
- // CREATE ACCOUNT
-$("signupButton").onclick = async () => {
-  const button = $("signupButton");
-
-  try {
-    const firstName = $("signupFirstName").value.trim();
-    const lastName = $("signupLastName").value.trim();
-    const username = $("signupUsername").value.trim();
-    const birthday = $("signupBirthday").value;
-    const gender = $("signupGender").value;
-    const email = $("signupEmail").value.trim();
-    const phone = $("signupPhone").value.trim();
-    const password = $("signupPassword").value;
-
-    if (!firstName || !lastName || !username || !birthday || !email || !password) {
-      $("signupWizardStatus").textContent =
-        "Please complete all required fields.";
-      return;
-    }
-
-    if (password.length < 6) {
-      $("signupWizardStatus").textContent =
-        "Password must contain at least 6 characters.";
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Creating account...";
-
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
-
-    await setDoc(doc(db, "users", result.user.uid), {
-      firstName,
-      lastName,
-      fullName: firstName + " " + lastName,
-      username,
-      birthday,
-      gender,
-      email,
-      phone,
-      createdAt: serverTimestamp()
-    });
-
-    await sendEmailVerification(result.user);
-
-showVerificationChoice(result.user);
-
-setStatus("Account created! Choose how to verify your account.");
-
-  } catch (error) {
-    $("signupWizardStatus").textContent = error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Create Account";
-  }
-};
-
-
-// LOGIN
-$("loginButton").onclick = async () => {
-  try {
-    const result = await signInWithEmailAndPassword(
-      auth,
-      $("loginEmail").value.trim(),
-      $("loginPassword").value
-    );
-
-    if (!result.user.emailVerified) {
-  await signOut(auth);
-  setStatus("Please verify your email, then log in again.");
-  return;
-}
-  } catch (error) {
-    setStatus(error.message);
-  }
-};
-
-$("resendVerificationButton").onclick = async () => {
-  try {
-    const email = $("loginEmail").value.trim();
-    const password = $("loginPassword").value;
-
-    if (!email || !password) {
-      setStatus("Enter your email and password first.");
-      return;
-    }
-
-    const result = await signInWithEmailAndPassword(
-      auth, email, password
-    );
-
-    if (result.user.emailVerified) {
-      setStatus("Your email is already verified. You can log in.");
-      await signOut(auth);
-      return;
-    }
-
-    await sendEmailVerification(result.user);
-    await signOut(auth);
-
-    setStatus("Verification email sent. Check your inbox.");
-  } catch (error) {
-    setStatus("Could not send email: " + error.message);
-  }
-};
-
-// RESET PASSWORD
-$("resetButton").onclick = async () => {
-  try {
-    await sendPasswordResetEmail(
-      auth, $("forgotEmail").value.trim()
-    );
-    setStatus("Password reset email sent. Check your inbox.");
-  } catch (error) {
-    setStatus(error.message);
-  }
-};
-
-// LOGOUT
-$("logoutButton").onclick = async () => {
-  await signOut(auth);
-};
-
-// AUTHENTICATION CHECK
-let unsubscribePosts = null;
-
-
-onAuthStateChanged(auth, async user => {
-  if (user) {
-    showApp(user);
-
-    if (!user.emailVerified && !user.phoneNumber) {
-      showVerificationChoice(user);
-    }
-  } else {
-    if (unsubscribePosts) {
-      unsubscribePosts();
-      unsubscribePosts = null;
-    }
-
-    showLogin();
-  }
+onAuthStateChanged(auth,async user=>{
+ if(!user){if(unsubscribePosts){unsubscribePosts();unsubscribePosts=null;}showLogin();return;}
+ await reload(user).catch(()=>{});
+ if(user.email&&!user.emailVerified){showVerification(user);return;}
+ showApp(user);
 });
-
-
-// NAVIGATION
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".page").forEach(page => {
-      page.classList.remove("active");
-    });
-    $(button.dataset.page).classList.add("active");
-  });
-});
-
-// FABI USER PROFILE
-
-async function loadProfile(user) {
-  try {
-    const profileRef = doc(db, "profiles", user.uid);
-    const profileSnap = await getDoc(profileRef);
-
-    if (profileSnap.exists()) {
-      const data = profileSnap.data();
-
-      $("displayName").value = data.displayName || "";
-      $("bio").value = data.bio || "";
-      $("photoURL").value = data.photoURL || "";
-
-      if (data.photoURL) {
-        $("profilePhoto").src = data.photoURL;
-      }
-    }
-  } catch (error) {
-    $("profileStatus").textContent =
-      "Could not load profile: " + error.message;
-  }
-}
-
-$("saveProfile").onclick = async () => {
-  const user = auth.currentUser;
-
-  if (!user || !user.emailVerified) return;
-
-  const displayName = $("displayName").value.trim();
-  const bio = $("bio").value.trim();
-  const photoURL = $("photoURL").value.trim();
-
-  if (!displayName) {
-    $("profileStatus").textContent = "Enter your name first.";
-    return;
-  }
-
-  try {
-    await setDoc(doc(db, "profiles", user.uid), {
-      uid: user.uid,
-      displayName: displayName,
-      bio: bio,
-      photoURL: photoURL,
-      updatedAt: serverTimestamp()
-    });
-
-    $("profilePhoto").src =
-      photoURL || "https://placehold.co/120x120?text=FABI";
-
-    $("profileStatus").textContent = "Profile saved successfully!";
-  } catch (error) {
-    $("profileStatus").textContent =
-      "Save failed: " + error.message;
-  }
-};
-
-// FABI LOGIN METHOD SELECTOR
-
-window.showLoginMethod = function(method) {
-  document.getElementById("emailLoginFields").hidden =
-    method !== "email";
-
-  document.getElementById("phoneLoginFields").hidden =
-    method !== "phone";
-};
-// FABI PHONE LOGIN
-
-let confirmationResult = null;
-let recaptchaVerifier = null;
-  $("sendPhoneCode").onclick = async () => {
-  const phone = $("loginPhone").value.trim();
-
-  if (!phone) {
-    $("phoneStatus").textContent =
-      "Andika nimero ya telefone.";
-    return;
-  }
-
-  try {
-    $("sendPhoneCode").disabled = true;
-    $("phoneStatus").textContent =
-      "Tegereza, turimo gutegura verification...";
-
-    if (!recaptchaVerifier) {
-      recaptchaVerifier = new RecaptchaVerifier(
-        auth,
-        "recaptcha-container",
-        { size: "normal" }
-      );
-    }
-
-    await recaptchaVerifier.render();
-
-    confirmationResult = await signInWithPhoneNumber(
-      auth,
-      phone,
-      recaptchaVerifier
-    );
-
-    $("phoneCodeArea").hidden = false;
-    $("phoneStatus").textContent =
-      "Verification code yoherejwe. Yandike hano.";
-  } catch (error) {
-    $("phoneStatus").textContent =
-      "Byanze: " + error.message;
-
-    if (recaptchaVerifier) {
-      recaptchaVerifier.clear();
-      recaptchaVerifier = null;
-    }
-  } finally {
-    $("sendPhoneCode").disabled = false;
-  }
-};
-  
-$("verifyPhoneCode").onclick = async () => {
-  const code = $("phoneVerificationCode").value.trim();
-
-  if (!confirmationResult || !code) {
-    $("phoneStatus").textContent =
-      "Andika verification code.";
-    return;
-  }
-
-  try {
-    $("verifyPhoneCode").disabled = true;
-
-    await confirmationResult.confirm(code);
-
-    $("phoneStatus").textContent =
-      "Telefone yemejwe neza. Murakaza neza muri FABI!";
-
-  } catch (error) {
-    $("phoneStatus").textContent =
-      "Verification yanze: " + error.message;
-  } finally {
-    $("verifyPhoneCode").disabled = false;
-  }
-};
-
-// FIRESTORE POSTS
-
-function loadPosts() {
-  if (unsubscribePosts) unsubscribePosts();
-
-  const postsQuery = query(
-    collection(db, "posts"),
-    orderBy("createdAt", "desc")
-  );
-
-  unsubscribePosts = onSnapshot(postsQuery, snapshot => {
-    const list = $("postList");
-    list.replaceChildren();
-
-    snapshot.forEach(doc => {
-      const data = doc.data();
-
-      const post = document.createElement("div");
-      post.className = "post";
-
-      const heading = document.createElement("h3");
-heading.textContent = data.email || "FABI Member";
-
-      const content = document.createElement("p");
-      content.textContent = data.text || "";
-
-     const date = document.createElement("p");
-date.className = "small";
-
-if (data.createdAt) {
-  date.textContent = data.createdAt.toDate().toLocaleString();
-}
-
-post.append(heading, content, date);
-      list.append(post);
-    });
-  }, error => {
-    console.error(error);
-    alert("Could not load posts: " + error.message);
-  });
-}
-
-$("postButton").onclick = async () => {
-  const text = $("postText").value.trim();
-  const user = auth.currentUser;
-
-  if (!text || !user || !user.emailVerified) {
-    alert("Please write a post and log in with a verified email.");
-    return;
-  }
-
-  try {
-    $("postButton").disabled = true;
-
-    await addDoc(collection(db, "posts"), {
-      uid: user.uid,
-      email: user.email,
-      text: text,
-      createdAt: serverTimestamp()
-    });
-
-    $("postText").value = "";
-    alert("Your post has been saved!");
-  } catch (error) {
-    alert("Post failed: " + error.message);
-  } finally {
-    $("postButton").disabled = false;
-  }
-};
-
-// DARK MODE
-$("darkButton").onclick = () => {
-  document.body.classList.toggle("dark");
-};
 </script>
-
 </body>
 </html>
